@@ -1,0 +1,39 @@
+#report{display:none}
+@page{size:A4;margin:12mm 13mm 15mm;background:white;
+  @bottom-left{content:"BILTONG TIMER    /    BATCH RECORD";font:600 8pt "Segoe UI",sans-serif;color:#49665c}
+  @bottom-right{content:counter(page) " / " counter(pages);font:9pt "Segoe UI",sans-serif;color:#49665c}
+}
+@media print {
+  :root,body{background:white;font-size:10pt;color:#172e27;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>*:not(#report){display:none!important}
+  #report{display:block;overflow-wrap:anywhere}
+  #report h1{font-size:24pt;letter-spacing:-.5pt;margin:4mm 0 1mm}
+  .reportTop{color:#185542;font-size:9pt;font-weight:700;letter-spacing:1pt;border-bottom:2pt solid #185542;padding-bottom:2mm}
+  .reportTop span{float:right;font-size:10pt;letter-spacing:0}
+  .printMeta{font-size:9pt;color:#50695e;margin-bottom:3mm}
+  .reportFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1mm 4mm}
+  .printMeta+.reportFields{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .reportFields>div{border-top:1px solid #d9e1dd;padding-top:1mm;break-inside:avoid}
+  .reportFields span,.reportFields b{display:block}
+  .reportFields span{font-size:8.5pt;color:#49665c}
+  .reportFields b{font-size:9.5pt;font-weight:600}
+  #report p{color:#435a51;font-size:9pt;margin:1.4mm 0 2mm;break-after:avoid}
+  #report .reportNotes{white-space:pre-wrap;margin-top:3mm}
+  #report h2{font-size:12pt;display:block;margin:3.5mm 0 1.5mm;letter-spacing:0;break-after:avoid;color:#154b3c}
+  #report table{border-collapse:collapse;width:100%;font-size:8.5pt}
+  #report .reportFields+table{margin-top:2.5mm}
+  #report thead{display:table-header-group}
+  #report th,#report td{border-bottom:.6pt solid #dde4df;text-align:left;padding:.9mm 1.6mm}
+  #report th{color:white;background:#184e40;font-weight:600}
+  #report tr{break-inside:avoid}
+  #report tr:nth-child(even) td{background:#f2f6f3}
+  #report td:first-child{font-weight:650}
+  #report td{white-space:pre-line}
+  #report th{white-space:pre;line-height:1.2}
+  #report td:nth-child(2){white-space:nowrap}
+  #report>table :is(th,td){padding-inline:1mm}
+  #report>table :is(th,td):nth-child(n+4){text-align:right;white-space:pre}
+  .corrections{break-inside:avoid}
+  #report .corrections td:nth-last-child(-n+2){width:25%}
+  .printFooter{margin-top:4mm;padding-top:2.5mm;border-top:1pt solid #608573;color:#465a52;font-size:8.5pt;break-inside:avoid}
+}

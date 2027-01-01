@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Biltong Timer</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@FAVICON@@">
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <div class="brand">@@LOGO@@Biltong Timer</div>
+    <nav aria-label="Main">
+      <button data-page="dryer" aria-current="page"><i data-icon="LayoutGrid"></i>Dryer</button>
+      <button data-page="recipe"><i data-icon="CookingPot"></i>Recipe</button>
+      <button data-page="guide"><i data-icon="BookOpen"></i>Guide</button>
+    </nav>
+    <div class="actions">
+      <button data-do="options" aria-label="Options"><i data-icon="Settings2"></i><span>Options</span></button>
+      <button data-do="history"><i data-icon="History"></i>Batches</button>
+      <button data-do="new" class="light"><i data-icon="Plus"></i>New batch</button>
+    </div>
+  </div>
+</header>
+<div id="warning" role="alert" hidden></div>
+<main class="wrap">
+  <section id="heading"></section>
+  <section id="dryer" class="two">
+    <article class="card mapcard">
+      <div class="row">
+        <div class="rackHeading">
+          <h2 id="rackTitle">Dryer map</h2>
+          <button class="link" id="cabinetInfo" data-help="cabinetInfo" data-do="options" hidden></button>
+        </div>
+        <label class="check" id="filterLabel" hidden><input id="loadedOnly" type="checkbox">Loaded only</label>
+        <div class="seg" aria-label="Dryer view">
+          <button data-view="map" aria-pressed="true"><i data-icon="LayoutGrid"></i>Map</button>
+          <button data-view="list" aria-pressed="false"><i data-icon="List"></i>List</button>
+        </div>
+      </div>
+      <div id="weighReminder" hidden>
+        <span class="weighClock"><i data-icon="Clock3"></i></span>
+        <div data-help="weighReminder" aria-live="polite"></div>
+        <button data-do="nextBehind">Next <i data-icon="ArrowRight"></i></button>
+      </div>
+      <div id="rack"></div>
+      <div class="legend">
+        <span id="basis"></span>
+        <span data-help="empty"><b class="dot"></b>Empty</span>
+        <span data-help="drying"><b class="dot drying"></b>Drying</span>
+        <span data-help="waiting" id="waitingLegend" hidden><b class="dot waiting"><i data-icon="Check"></i></b>Time pending</span>
+        <span data-help="reached"><b class="dot reached"></b>Weight only</span>
+        <span id="removedLegend" hidden><b class="dot removed"></b>Removed</span>
+      </div>
+    </article>
+    <div class="side">
+      <article class="card" id="target"></article>
+      <article class="card" id="editor"></article>
+    </div>
+  </section>
+  <section id="recipe" class="two" hidden></section>
+  <section id="guide" hidden>
+    <div class="guide-head"><h1>Making your first batch</h1>
+      <p>Hover over a control or use Tab for a short explanation. On a touchscreen, press and hold. Press Escape or tap elsewhere to dismiss the help.</p>
+    </div>
+    <div class="note caution">
+      <i data-icon="CircleAlert"></i><div><strong>Choose a tested method before you start.</strong>
+      <p>Traditional biltong is dried without cooking. Raw beef can carry harmful bacteria including Salmonella and E. coli. Use a validated process matching your cut, marinade, dryer and conditions. Without one, avoid uncooked home drying. Never taste a batch to check its safety or assume it can be stored at room temperature.</p></div>
+    </div>
+    <div class="two">
+      <article class="card steps">
+        <h2>From tub to hook</h2>
+        <h3>Weigh the raw beef</h3>
+        <p>Start with fresh, lean, whole-muscle beef silverside. Aim for even strips within your planned 1.5–2 cm range, provided your method calls for that thickness. Tare the empty tub. Enter just the meat weight in <button data-page="recipe" class="link">Recipe</button> before adding liquid or seasoning.</p>
+        <h3>Measure and chill</h3>
+        <p>Use <b>Saved recipes</b> to pick a blend or start with the built-in base. Adjust the coriander and pepper if you like. Choose <b>Add ingredient</b> for other seasonings or liquids and enter grams or millilitres per kilogram of raw beef. <b>Save recipe</b> keeps a named copy for future batches.</p>
+        <p>Measure the plain salt separately. Never substitute curing salt for plain salt. Check the acidity on the vinegar label. Keep the covered tub refrigerated at 4 °C or colder. Wash hands, keep raw meat separate and clean the scale, hooks and tools. Discard used marinade.</p>
+        <h3>Record each starting weight</h3>
+        <p>After marinating, drain each strip consistently. Keep pieces apart for airflow. On the <button data-page="dryer" class="link">Dryer</button> map, the front is at the bottom. A1 is at the back left. The first entry starts the drying clock. Edit the batch name or time with the pencil.</p>
+        <h3>Match the scale</h3>
+        <p>Weigh an empty hook and set <b>Options → Hook weight</b>. The default is 11 g. Choose <b>With hook</b> when the hook is on the scale. Choose <b>Meat only</b> if you removed it or zeroed the scale with the hook on it. Enter the reading exactly as shown. Map and list weights use the current setting. Batch totals always exclude hooks.</p>
+        <p>Changing the hook weight leaves past readings intact. <b>Weigh-ins</b> shows the original scale reading and the weight subtracted for the hook (tare). Use the pencil to correct a single reading’s hook weight.</p>
+        <h3>Match your dryer</h3>
+        <p>Open <b>Options → Hook layout</b> for the number of columns (vertical rails), rows and hooks. Click positions in the preview to add or remove hooks. Each batch keeps its own layout. Recorded hooks stay in place.</p>
+        <p>Leave unused hooks empty. For nine strips on the original 3 × 5 map, set <b>Entry order</b> to <b>3 per rail</b>. Start at A1 and press Enter to advance through A3, A5, B1 and so on. Use <b>List → Loaded only</b> to hide gaps.</p>
+        <h3>Reweigh the same piece</h3>
+        <p>Open <b>Options → Cabinet</b> to set the temperature and humidity once for the whole batch. The starting temperature setting is 25 °C. These values describe the cabinet controls. Actual conditions can differ. Turn each option off if you don’t use it.</p>
+        <p>Switch on <b>Water activity meter</b> there to enter a reading from 0 to 1 for an individual piece. The app never copies water activity between pieces or calculates it from humidity. Switching the meter off preserves saved values in history and exports.</p>
+        <p>Select its hook to log a new weight. The numbers beside the hooks are target weights. Hover to see targets with and without the hook. The batch totals come from the pieces you hung. They can differ from the raw weight in the tub.</p>
+        <p>A clock on a hook means its last reading is more than six hours behind the newest weight in the batch. Select <b>Next</b> beside the count to jump between these hooks. Starting and removal weights count as readings. Empty and removed hooks never need a weigh-in. If you leave the dryer overnight, the clocks stay the same until a reading changes.</p>
+        <p>Open <b>Weigh-ins</b> for the history, oldest first. Use the arrows to reverse the order or sort by meat weight. Under <b>Loss since</b>, choose <b>Start</b> or <b>Previous weigh-in</b>. Grams and percentages use the selected meat weight as the comparison. The previous reading always follows measurement time, even when the rows are sorted differently.</p>
+        <p>PDF and CSV batch exports show both comparisons for each weigh-in and removal. A negative loss indicates a gain.</p>
+        <p>To correct a reading, select the pencil beside <b>Start</b> or <b>Latest</b>. For an earlier entry, open <b>Weigh-ins</b> and select its pencil. Edits preserve the original time and all other readings. Reopen a finished batch before editing.</p>
+        <h3>Take a piece out</h3>
+        <p>Choose <b>Drying target → Earliest review</b> or the batch pencil to set the active hours before review. The default 48 h is a texture checkpoint. Set the default for new batches in <b>Options → Defaults</b>. An orange tick means the weight target is met but time is pending. A green tick means both targets are met. Safety remains unverified.</p>
+        <p>Use <b>Recipe → Process minimum</b> only with evidence for the exact recipe, thickness, cabinet and conditions. Save the recipe to reuse that reference. The later of review time and process minimum applies. Record any breaks under <b>Pause / log</b>. Interrupted processes need separate review.</p>
+        <p>Each timer starts when you log that piece, or at a later corrected batch start. Older hooks missing a hang time use the batch start. Time out of the dryer and time in a closed batch are excluded. The red clock for an older weigh-in is separate.</p>
+        <p>If you recorded the weights later, use the batch pencil, set <b>Drying started</b> in local time and select <b>Apply hang time to all loaded hooks</b>. This includes removed pieces and keeps the weight history. To correct just one hang time, use the pencil beside its <b>Start</b> weight.</p>
+        <p>Select its position and choose <b>Finish hook</b>. Enter the final reading or use the latest weight, check the hook allowance and removal time, then confirm. The blue marker keeps the piece’s history in that position. Choose <b>List → In dryer only</b> to see what’s left.</p>
+        <p>Use the pencil beside <b>Final</b> to correct the weight or time. <b>Reopen hook</b> lets you keep drying that piece and retains the removal in its history.</p>
+        <h3>Finish the batch</h3>
+        <p><b>Finish batch</b> is red and locked before 48 active hours. It turns orange with a warning from 48 to under 72 hours, then green with the usual confirmation. The shortest active time among pieces still hanging determines the colour. Once the dryer is empty, the last regular removal sets the colour. A longer review or recipe minimum keeps Finish locked. These colours track timing only. They cannot confirm food safety.</p>
+        <p>Use <b>Remove early</b> to record a withdrawn piece. It stays in the history and is excluded from the time check. If the whole batch stops early, record it as <b>Stopped early</b>. Use <b>Reopen batch</b> to resume.</p>
+        <h3>Keep a batch record</h3>
+        <p>Choose a batch, then <b>Export batch</b> for a PDF or CSV. Add a lot reference, your name or notes if useful. The record includes the current settings, recorded weights and any corrections made since version 1.1. It cannot verify food safety or certify compliance.</p>
+      </article>
+      <div class="side">
+        <article class="card prose">
+          <h2>What the numbers mean</h2>
+          <details open><summary>60% remaining or 60% loss?</summary>
+            <p>For 200 g of meat, 60% remaining means 120 g. With an 11 g hook, your scale goes from 211 g to 131 g. A 60% loss leaves 80 g of meat, or 91 g with the hook. These are texture goals. Neither the target nor the elapsed time tells you when meat is safe to eat.</p>
+          </details>
+          <details><summary>Which weight goes where?</summary>
+            <p>Use the total raw beef weight before seasoning for the recipe. For each hook, weigh the drained strip after marinating. If the hook is on the scale select <b>With hook</b>. That meat weight sets the texture target. For a laboratory comparison only, keep each strip identifiable and record its individual raw weight and thickness under <b>Shelf stability</b>.</p>
+          </details>
+          <details><summary>How does Cure #1 affect plain salt?</summary>
+            <p>Leave it off until you have the exact premix label and a validated biltong method that specifies it. In <b>Options → Defaults</b> enter the manufacturer's salt and sodium nitrite percentages separately. The Recipe checkbox lets you confirm or override the blend. Check the percentage of raw beef against the displayed grams per kg. Never substitute pure nitrite or add the premix again as an extra ingredient.</p>
+            <p>The calculator deducts only the salt supplied by the premix from the total salt target. It cannot measure absorption or residual nitrite. If your tested method specifies plain salt separately, follow that formulation exactly. Neither 0.25% nor any other rate works for every product.</p>
+          </details>
+          <details><summary>What does shelf stability mean?</summary>
+            <p>This check uses the latest measured water activity below 0.85 or a matching lab correlation from raw slice weight. A measurement takes priority. Without evidence the result is unverified. Recheck the relationship annually and whenever your formulation, process or piece dimensions change. Your dryer target alone cannot establish it. Refrigeration cannot replace pathogen reduction.</p>
+          </details>
+          <details><summary>Is 2% salt a safe minimum?</summary>
+            <p>No universal minimum follows from the research. The calculator uses 2% of raw beef as a recipe limit. Salt added to the tub is different from salt absorbed by the meat. Extra vinegar changes the liquid concentration and can change flavour and texture.</p>
+          </details>
+          <details><summary>Why 18 hours in the fridge?</summary>
+            <p>One biltong study used 16–20 hours for an overnight pan marinade, then controlled temperature, humidity and airflow. It used a different formulation with vinegar at 10% of total mix weight. The 18-hour reminder is a flavour planning aid. Neither 150 nor 250 mL/kg reproduces that study. There is no reliable time conversion for changing salt or vinegar.</p>
+          </details>
+          <details><summary>How long will drying take?</summary>
+            <p>The Australian Meat Industry Council describes days to weeks at 25–30 °C and calls for validation of the particular process. There is no universal minimum for home biltong. See section 8.6 in the references below.</p>
+            <p>One overnight method in the Karolenko study achieved a five-log Salmonella reduction after six drying days under controlled conditions. Neither 48 nor 144 hours establishes safety in a different cabinet.</p>
+            <p>It can take days. Thickness, fat, air movement, humidity and temperature all matter. The surface can dry before the centre. Weight loss cannot measure water activity (a<sub>w</sub>), the water available for microbial growth. Even an a<sub>w</sub> reading alone cannot prove that pathogens were destroyed.</p>
+          </details>
+          <details><summary>What if I have no validated process?</summary>
+            <p>Consider a tested home jerky recipe instead. USDA advises heating beef to 71.1 °C internally before drying. The home jerky guide below uses strips no thicker than 6.35 mm. Follow its complete method with the specified thin strips. Your 1.5–2 cm biltong strips are much thicker.</p>
+          </details>
+        </article>
+        <article class="card refs">
+          <h2>Research &amp; guidance</h2>
+          <a href="https://amic.org.au/wp-content/uploads/2025/08/Guidelines-for-the-Safe-Manufacturing-of-Smallgoods-Third-Edition-v080825.pdf#page=150">Australian Meat Industry Council · §8.6 Dried meats</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7285303/">Karolenko et al. · Biltong processing study</a>
+          <a href="https://www.mpi.govt.nz/dmsdocument/70155/direct#page=1">New Zealand MPI · Validating weight loss against water activity</a>
+          <a href="https://www.smokedandcured.com.au/product/cure-1-6-25-1kg-bacon-ham-etc/">Cure #1 · Example product label for other meats</a>
+          <a href="https://doi.org/10.1016/j.meatsci.2019.06.003">Jones et al. · Vinegar and weight loss</a>
+          <a href="https://www.foodstandards.gov.au/business/food-safety/storing-food-safely">FSANZ · Storing food safely</a>
+          <a href="https://ask.fsis.usda.gov/article/Why-is-temperature-important-when-making-jerky">USDA · Temperature and jerky</a>
+          <a href="https://nchfp.uga.edu/how/dry/meat-and-poultry/jerky/">National Center for Home Food Preservation · Jerky</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div><i data-icon="Info"></i><span>Weight alone can’t confirm food safety. <button class="link" data-page="guide">Read the guide</button></span></div>
+    <button id="storage" data-do="backups"><i data-icon="Database"></i><span id="saved">Stored locally</span><i data-icon="ChevronDown"></i></button>
+  </footer>
+</main>
+<section id="report"></section>
+<dialog aria-labelledby="dialogName"><div id="modal"></div></dialog>
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input id="restore" type="file" accept=".json,application/json" hidden>
+<template id="credits">@@LICENSES@@</template>
+<script>@@ICONS@@</script>
+<script>@@MODEL@@</script>
+<script>@@BRIDGE@@</script>
+<script>
+async function boot() {
+@@APP@@
+}
+boot().catch(() => {
+  const error=document.getElementById("warning");
+  error.hidden=false;
+  error.textContent="Couldn’t start Biltong Timer. Close and reopen the app.";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.exe binary
+# Preserve the exact published HTML bytes, including the build's line endings.
+dist/*.html -text whitespace=cr-at-eol linguist-generated=true

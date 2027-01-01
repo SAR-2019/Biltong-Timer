@@ -1,0 +1,24 @@
+# Local builds, test profiles and dependencies
+/build/
+/.test-output/
+node_modules/
+/.vs/
+*.user
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Keep only the two release downloads and their SHA-256 manifest.
+/dist/*
+!/dist/Biltong Timer.exe
+!/dist/Biltong Timer.html
+!/dist/SHA256SUMS.txt
+
+# Local records, exports and settings
+batches*.json*
+window.json*
+*.bak
+*.csv
+*.pdf
+/.env
+/.env.*
