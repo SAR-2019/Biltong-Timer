@@ -1,6 +1,6 @@
 # Biltong Timer user guide
 
-Open **[Biltong Timer.exe](../dist/Biltong%20Timer.exe)** on Windows 10 or 11 x64 with Microsoft Edge WebView2 Runtime. It runs offline. The [standalone HTML edition](../dist/Biltong%20Timer.html) also works in a modern browser. The editions have separate local storage.
+Download **[Biltong-Timer.exe](https://github.com/SAR-2019/Biltong-Timer/releases/download/v1.10/Biltong-Timer.exe)** and [verify the file in PowerShell](../README.md#verify-the-download-in-powershell). Double-click the EXE to run it offline on Windows 10 or 11 x64 with Microsoft Edge WebView2 Runtime.
 
 Hover over controls and readouts for quick help, or move through the controls using **Tab**. On a touchscreen, press and hold. Press **Escape** or tap elsewhere to dismiss help. Hover over a hook to see the starting and target weights with and without a hook.
 

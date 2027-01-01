@@ -2,21 +2,18 @@
 
 Track each strip of biltong from marinade to removal. Choose a hook on the dryer map, log a weight and see the target on your scale, with or without the hook. The app runs offline and stores batches on your device.
 
-## Download v1.10
+## Download for Windows
 
-| Edition | What you need |
-| --- | --- |
-| **[Biltong Timer.exe](dist/Biltong%20Timer.exe)** | Windows 10 or 11 x64 with Microsoft Edge WebView2 Runtime. Includes desktop notifications and direct PDF export. |
-| **[Biltong Timer.html](dist/Biltong%20Timer.html)** | A modern browser. Save the file locally and open it in the browser. |
+**[Download Biltong-Timer.exe (v1.10)](https://github.com/SAR-2019/Biltong-Timer/releases/download/v1.10/Biltong-Timer.exe)** · [Release notes](https://github.com/SAR-2019/Biltong-Timer/releases/tag/v1.10)
 
-Choose one file above, then select **Download raw file** on GitHub. No installer is needed. The two editions store their data separately.
+Save the EXE, verify it below and double-click it to start. No installer, extraction or extra app files are needed. The app runs on Windows 10 or 11 x64 with Microsoft Edge WebView2 Runtime and includes desktop notifications and direct PDF export.
 
 ## Verify the download in PowerShell
 
-Open PowerShell in the folder where you saved the download. For the Windows app, run
+Open PowerShell in the folder where you saved the EXE and run
 
 ```powershell
-(Get-FileHash '.\Biltong Timer.exe').Hash
+(Get-FileHash .\Biltong-Timer.exe).Hash
 ```
 
 The **expected SHA-256** for the v1.10 executable is
@@ -28,18 +25,12 @@ The **expected SHA-256** for the v1.10 executable is
 For an automatic comparison, paste this single line. It should return `True`.
 
 ```powershell
-(Get-FileHash '.\Biltong Timer.exe').Hash -eq '540F371C8647A1DDDC65986D9D47829F3EBBE6C317064410EF3172BE8BF54811'
+(Get-FileHash .\Biltong-Timer.exe).Hash -eq '540F371C8647A1DDDC65986D9D47829F3EBBE6C317064410EF3172BE8BF54811'
 ```
 
 If you renamed the file or moved it, substitute its actual path. For example, use `(Get-FileHash 'C:\Temp\file.exe').Hash`. Keep `.Hash` outside the closing parenthesis.
 
-For the browser edition, run
-
-```powershell
-(Get-FileHash '.\Biltong Timer.html').Hash -eq 'D44C7223B544377A1E994E8DAC0E7373CDE1D770BAFF8E38FCC0E0C5E23EC2F0'
-```
-
-Both values are in [SHA256SUMS.txt](dist/SHA256SUMS.txt). If a comparison returns `False`, check the filename and release version and download a fresh copy before running it. The Windows executable is unsigned. These hashes identify the exact distributed files. A local rebuild can produce a different executable hash.
+If the comparison returns `False`, do not run the file. Check the release version and download a fresh copy. The executable is unsigned. The hash above identifies the exact v1.10 release file. A local rebuild can produce a different hash.
 
 ## First batch
 
@@ -56,17 +47,19 @@ See the [user guide](docs/User-guide.md) for recipes, hook layouts, hang times, 
 
 ## Data and backups
 
-Windows saves batches and recipes in `%LOCALAPPDATA%\Biltong Timer\batches.json`. Browser storage depends on the browser and file location. Use **Batches → Backups → Export all batches and recipes** before moving between editions or clearing browser storage. Keep personal backups and batch reports outside the source folder.
+Windows saves batches and recipes in `%LOCALAPPDATA%\Biltong Timer\batches.json`. Use **Batches → Backups → Export all batches and recipes** before moving to another computer. Keep personal backups and reports outside the source folder.
 
 ## Build and test
 
-The application source is in [src](src), automated checks are in [tests](tests), and the published downloads are in [dist](dist).
+The application source is in [src](src) and automated checks are in [tests](tests). GitHub Releases distributes only the Windows EXE. The repository's `dist/Biltong Timer.exe` is identical to `Biltong-Timer.exe` on the release page.
+
+The standalone browser edition stays in the source repository at `dist/Biltong Timer.html`. It uses separate browser storage. The Windows app runs without it. [SHA256SUMS.txt](dist/SHA256SUMS.txt) lists both files under their repository names.
 
 Run `.\build.ps1` from the repository root in PowerShell 7 on Windows with the .NET Framework C# compiler available. The first build downloads the pinned WebView2 SDK from NuGet and verifies its SHA-256. Use `.\build.ps1 -WebOnly` for just the HTML edition. Build in a separate checkout to keep the original release files.
 
 | Check | Command |
 | --- | --- |
-| Published files and README hashes | `node tests/release.test.cjs` |
+| Distribution checksums and README download instructions | `node tests/release.test.cjs` |
 | Calculations and data validation | `node tests/model.test.cjs` |
 | Window placement on Windows | `.\tests\window.test.ps1` |
 | Interface and exports | `node tests/ui.cjs` |
