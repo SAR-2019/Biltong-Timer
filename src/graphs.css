@@ -1,0 +1,63 @@
+.meta [data-do=batchGraph]{gap:5px;white-space:nowrap}
+.meta{flex-wrap:wrap;row-gap:4px}
+.hookActions button{white-space:nowrap;gap:5px}
+dialog:has(#graphs){width:min(940px,95vw);max-height:94vh}
+#graphs{font-size:14px}
+.graphToolbar,.graphCaption,#graphChips,#graphReadout{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.graphToolbar{margin-top:14px}
+#graphBack{margin-left:auto}
+#graphFilters .graphToolbar{gap:16px}
+#graphCount{margin:0 auto 0 0}
+#graphFilters [data-filter]{color:var(--forest);font-size:13px}
+#graphFilters [data-filter]:not(:disabled):hover{text-decoration:underline}
+#graphFilters [data-filter]:disabled{color:var(--muted)}
+#graphChips{gap:6px;margin-top:8px;padding:3px;max-height:106px;overflow:auto}
+#graphChips button{border:1px solid var(--line);color:var(--muted);border-radius:20px;min-height:29px;padding:0 10px;gap:6px;font-size:13px}
+#graphChips [aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--series) 45%,white);background:color-mix(in srgb,var(--series) 7%,white)}
+#graphChips [aria-pressed=false] .graphDot{background:transparent}
+#graphChips button:hover{border-color:var(--series)}
+.graphDot{display:inline-block;vertical-align:middle;border-radius:50%;width:10px;height:10px;background:var(--series);border:2px solid var(--series);margin-right:5px}
+#graphChips .graphDot,.graphTable .graphDot{margin:0}
+.graphBehind{color:var(--red)}
+.graphSummary{margin:14px 0 17px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--light);padding:12px 0;border-radius:12px}
+.graphSummary>div{padding:0 18px}
+.graphSummary>div+div{border-left:1px solid #cedfd5}
+.graphSummary strong{display:block;font-size:20px;line-height:1.35;color:var(--forest);margin-block:3px}
+.graphSummary small{color:#4e655d}
+.graphCaption{justify-content:space-between}
+.graphCaption span{font-size:13px;color:#8e510f;font-weight:600}
+.graphCaption span::before{content:"";display:inline-block;width:25px;border-top:2px dashed #aa631b;vertical-align:middle;margin-right:7px}
+.graphCanvas{width:100%;display:block;fill:var(--muted);font-size:12px;margin-top:6px;cursor:crosshair}
+.graphCanvas:focus-visible{outline:2px solid #cc873c;outline-offset:3px;border-radius:6px}
+.graphAxis{text-align:center}
+.graphCurve.dim{opacity:.18}
+#graphReadout{background:var(--paper);border-radius:8px;padding:10px 14px;margin-top:9px;gap:5px 18px;color:#435b53;font-size:13px}
+#graphReadout b,#graphReadout strong{color:var(--ink)}
+.graphTip{font-size:13px;margin:10px 0}
+.graphEmpty{border:1px dashed var(--line);border-radius:10px;padding:42px 18px;text-align:center}
+.graphTable{overflow-x:auto}
+.graphTable table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;white-space:nowrap}
+.graphTable th,.graphTable td{padding:9px;border-bottom:1px solid var(--line);font-weight:450}
+.graphTable th:first-child{text-align:left}
+.graphTable thead th{background:var(--paper);font-weight:600}
+.graphTable tbody tr:hover{background:#f7faf8}
+.graphTable small{display:inline;margin-left:5px}
+@media(max-height:800px){
+  dialog:has(#graphs){padding-block:13px}
+  .graphCanvas{max-height:235px}
+  .graphToolbar,.graphSummary{margin-block:8px}
+  .graphSummary{padding-block:8px}
+}
+@media(max-width:600px){
+  .graphSummary>div{padding:0 8px}
+  .graphSummary strong{font-size:16px}
+  .graphSummary small{font-size:12px}
+  #graphs .seg button{padding:0 8px}
+  #graphBack{margin-left:0}
+  .graphToolbar{gap:6px}
+  .graphTable small{display:block;margin:0}
+  .graphCaption{font-size:13px}
+}
+@media(max-width:400px){
+  .hookActions button svg{display:none}
+}

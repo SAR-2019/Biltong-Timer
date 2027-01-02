@@ -2,6 +2,53 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const m = require("../src/model");
 
+test("drying curves use the piece clock and net weights through removal and rehanging",()=>{
+  const b=m.fresh().batches[0], t=Date.UTC(2025,0,1), h=3600000;
+  m.load(b,"B2",1000,t);
+  b.withHook=true;
+  m.load(b,"A1",2000,t+2*h);
+  m.log(b,"A1",1600,t+12*h);
+  m.finishHook(b,"A1","151",true,t+18*h,null,true);
+  const piece=b.hooks.A1;
+  assert.equal(m.dryingSeries(b,"A1").removed,true);
+  piece.logs.at(-1).reopenedAt=t+21*h;
+  m.pauseDrying(b,t+16*h,t+23*h);
+  m.log(b,"A1",1300,t+23*h);
+  m.log(b,"A1",1200,t+33*h);
+  const before=JSON.stringify(b);
+  const s=m.dryingSeries(b,"A1");
+  assert.equal(s.removed,false);
+  assert.equal(s.goal,1200);
+  assert.deepEqual(s.points.map(p=>p.ms/h),[0,10,14,14,24]);
+  assert.deepEqual(s.points.map(p=>p.gramsPerHour),[null,4,5,null,1]);
+  assert.deepEqual(s.points.map(p=>p.loss),[0,20,30,35,40]);
+  assert.equal(s.percentPerDay,40);
+  assert.equal(s.points[2].final,true);
+  const elapsed=m.dryingSeries(b,"A1","wall");
+  assert.deepEqual(elapsed.points.map(p=>p.ms/h),[0,10,16,21,31]);
+  assert.equal(elapsed.points[3].gramsPerHour,2);
+  assert.equal(JSON.stringify(b),before);
+});
+
+test("rankings compare relative loss up to each last reading, skipping missing rates and preserving ties",()=>{
+  const b=m.fresh().batches[0], t=Date.UTC(2025,0,1), h=3600000;
+  for(const [id,w] of Object.entries({A1:3000,A2:1200,A3:600,B1:1200,B2:1000})) m.load(b,id,w,t);
+  b.hooks.A1.loadedAt=null;
+  m.log(b,"A1",2400,t+24*h);
+  m.log(b,"A2",900,t+12*h);
+  m.log(b,"A3",300,t+24*h);
+  m.log(b,"B1",900,t);
+  const all=Object.keys(b.hooks).map(id=>m.dryingSeries(b,id));
+  const {fastest,slowest,ranked}=m.dryingRanks(all);
+  assert.deepEqual(ranked.map(s=>s.percentPerDay),[50,50,20]);
+  assert.deepEqual(fastest.map(s=>s.id),["A2","A3"]);
+  assert.equal(slowest[0].id,"A1");
+  assert.equal(slowest[0].points[0].time,t);
+  assert.deepEqual(m.dryingRanks(all.slice(3)),{ranked:[],fastest:[],slowest:[]});
+  m.log(b,"A2",950,t+13*h);
+  assert.equal(m.dryingSeries(b,"A2").last.gramsPerHour,-5);
+});
+
 test("Windows alerts follow the green tick across open batches and reweighing",()=>{
   const s=m.fresh(),b=s.batches[0],h=3600000,t=Date.UTC(2024,11,31);
   const schedule=hours=>m.hookSchedule(s,t+hours*h);
@@ -77,8 +124,15 @@ test("old hooks use the batch start and bulk hang edits leave measurements intac
 test("Finish uses the shortest active time and exact 48/72-hour boundaries",()=>{
   const b=m.batch(1),h=3600000,t=Date.UTC(2026,11,31),phase=ms=>m.dryingHold(b,t+ms).phase;
   m.load(b,"A1",1000,t);m.load(b,"C2",1000,t+h);
+  m.log(b,"A1",600,t+5*h);m.log(b,"C2",530,t+6*h);
   m.pauseDrying(b,t+2*h,t+4*h);
   b.reviewHours=12;
+  const cautions=ms=>m.dryingHold(b,t+ms).cautions;
+  assert.deepEqual(cautions(50*h-1),[]);
+  assert.deepEqual(cautions(50*h),["A1"]);
+  assert.deepEqual(cautions(51*h),["A1","C2"]);
+  assert.deepEqual(cautions(74*h),["C2"]);
+  assert.deepEqual(cautions(75*h),[]);
   assert.equal(phase(51*h-1),"blocked");
   assert.throws(()=>m.closeBatch(b,false,t+51*h-1));
   assert.equal(phase(51*h),"warning");
@@ -87,6 +141,7 @@ test("Finish uses the shortest active time and exact 48/72-hour boundaries",()=>
   b.reviewHours=64;
   assert.equal(phase(66*h),"blocked");
   b.recipe.process={hours:90,reference:"Test",method:m.method(b.recipe)};
+  assert.deepEqual(cautions(70*h),[]);
   assert.equal(phase(75*h),"blocked");
   assert.equal(phase(93*h),"clear");
   assert.throws(()=>m.setBatchStart(b,t+3*h,true,t+100*h));
@@ -96,6 +151,7 @@ test("a removed piece keeps its own time without holding the rest of the batch o
   const b=m.batch(1),t=Date.UTC(2024,0,1),h=3600000;
   m.load(b,"A1",1100,t);m.load(b,"A2",1100,t);
   m.finishHook(b,"A1","60",false,t+50*h);
+  assert.deepEqual(m.dryingHold(b,t+51*h).cautions,[]);
   assert.equal(m.dryingHold(b,t+71*h).phase,"warning");
   assert.equal(m.dryingHold(b,t+72*h).phase,"clear");
   m.finishHook(b,"A2","60",false,t+72*h);

@@ -52,6 +52,7 @@
         <span data-help="drying"><b class="dot drying"></b>Drying</span>
         <span data-help="waiting" id="waitingLegend" hidden><b class="dot waiting"><i data-icon="Check"></i></b>Time pending</span>
         <span data-help="reached"><b class="dot reached"></b>Weight only</span>
+        <span data-help="caution" id="cautionLegend" hidden><b class="timeCaution" aria-hidden="true">!</b>Under 72 h</span>
         <span id="removedLegend" hidden><b class="dot removed"></b>Removed</span>
       </div>
     </article>
@@ -92,9 +93,11 @@
         <p>A clock on a hook means its last reading is more than six hours behind the newest weight in the batch. Select <b>Next</b> beside the count to jump between these hooks. Starting and removal weights count as readings. Empty and removed hooks never need a weigh-in. If you leave the dryer overnight, the clocks stay the same until a reading changes.</p>
         <p>Open <b>Weigh-ins</b> for the history, oldest first. Use the arrows to reverse the order or sort by meat weight. Under <b>Loss since</b>, choose <b>Start</b> or <b>Previous weigh-in</b>. Grams and percentages use the selected meat weight as the comparison. The previous reading always follows measurement time, even when the rows are sorted differently.</p>
         <p>PDF and CSV batch exports show both comparisons for each weigh-in and removal. A negative loss indicates a gain.</p>
+        <p>Choose <b>Graph</b> on a loaded hook to see meat weight, percentage lost or the loss rate between readings. A falling rate means the piece is losing fewer grams per hour. Use <b>Batch graph</b> beside the timer to compare hooks. Select a hook label to hide or show its line. Choose <b>Fastest + slowest</b> to isolate the two extremes.</p>
+        <p><b>Active time</b> excludes pauses and time off the hook. <b>Elapsed</b> includes them. Each line stops at its last reading. The comparison uses the average percentage of starting meat weight lost per 24 hours on the selected clock.</p>
         <p>To correct a reading, select the pencil beside <b>Start</b> or <b>Latest</b>. For an earlier entry, open <b>Weigh-ins</b> and select its pencil. Edits preserve the original time and all other readings. Reopen a finished batch before editing.</p>
         <h3>Take a piece out</h3>
-        <p>Choose <b>Drying target → Earliest review</b> or the batch pencil to set the active hours before review. The default 48 h is a texture checkpoint. Set the default for new batches in <b>Options → Defaults</b>. An orange tick means the weight target is met but time is pending. A green tick means both targets are met. Safety remains unverified.</p>
+        <p>Choose <b>Drying target → Earliest review</b> or the batch pencil to set the active hours before review. The default 48 h is a texture checkpoint. Set the default for new batches in <b>Options → Defaults</b>. An orange tick means the weight target was reached before the time checkpoint. The tick turns green once the checkpoint and any recipe minimum have passed. An orange <b>!</b> stays on the green tick until that piece reaches 72 active hours. Safety remains unverified.</p>
         <p>Use <b>Recipe → Process minimum</b> only with evidence for the exact recipe, thickness, cabinet and conditions. Save the recipe to reuse that reference. The later of review time and process minimum applies. Record any breaks under <b>Pause / log</b>. Interrupted processes need separate review.</p>
         <p>Each timer starts when you log that piece, or at a later corrected batch start. Older hooks missing a hang time use the batch start. Time out of the dryer and time in a closed batch are excluded. The red clock for an older weigh-in is separate.</p>
         <p>If you recorded the weights later, use the batch pencil, set <b>Drying started</b> in local time and select <b>Apply hang time to all loaded hooks</b>. This includes removed pieces and keeps the weight history. To correct just one hang time, use the pencil beside its <b>Start</b> weight.</p>

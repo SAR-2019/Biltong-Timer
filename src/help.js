@@ -1,5 +1,18 @@
 // One flyout serves controls rendered at startup, the changing hook editor and dialogs.
 const hints = {
+  batchGraph:"Compare drying curves for all loaded hooks. Select hooks to see which pieces are drying fastest and slowest.",
+  hookGraph:"See meat weight, percentage lost and drying rate between weigh-ins for this hook.",
+  graphWeight:"Plot meat weight in grams. The dashed line shows the target when a single hook is visible.",
+  graphLoss:"Compare the percentage of each piece’s starting meat weight lost since hanging.",
+  graphRate:"Show grams lost per hour over each interval. A drop in the rate means drying slowed.",
+  graphActive:"Exclude pauses and time off the hook from the horizontal axis and drying rates.",
+  graphWall:"Include pauses and time off the hook in the time scale and rates.",
+  graphAll:"Show all pieces, including those already removed.",
+  graphHanging:"Show just the pieces still hanging in the dryer.",
+  graphExtremes:"Keep the fastest and slowest hooks in your selection, including any ties. Choose All to bring back the others.",
+  graphClear:"Hide all curves so you can pick the hooks to compare. Your records are unchanged.",
+  graphToggle:"Show or hide this hook and recalculate the comparison. A red clock marks a reading more than six hours behind the newest one.",
+  graphDetail:"Open this hook’s graph. Return to the batch graph to keep your filters.",
   dryer:"See where the strips are hanging, set a target and record weights.",
   recipe:"Scale the marinade to your raw beef, save recipes and set a fridge reminder.",
   guide:"Walk through a first batch, review the calculations and open the references.",
@@ -50,7 +63,8 @@ const hints = {
   basis:()=>`Displayed weights use ${basis()}. Switch between Meat only and With hook in the hook panel.`,
   empty:"An available position. Select it and save the starting weight after draining the strip.",
   drying:"This position has a starting weight. A new weigh-in tracks progress towards the target.",
-  reached:()=>b.reviewHours?"Green tick · Both the weight and time targets are met. This cannot confirm food safety.":"The weight target is met. No minimum drying time has been set.",
+  reached:()=>b.reviewHours?"Green tick · Weight reached and the time checkpoint has passed. An orange ! means under 72 active hours. Safety remains unverified.":"The weight target is met. No minimum drying time has been set.",
+  caution:"Orange ! · Weight reached and the time checkpoint has passed. This piece has under 72 active hours. The warning clears at 72 hours. Safety remains unverified.",
   removedLegend:"These pieces have a final reading. Select a blue marker for its removal time and history.",
   percent:()=>b.loss?"Enter the percentage you want to lose. At 60% loss, 200 g of meat finishes at 80 g.":
     "Enter the percentage you want to keep. At 60% remaining, 200 g of meat finishes at 120 g.",

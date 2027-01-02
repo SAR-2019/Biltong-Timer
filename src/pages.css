@@ -139,7 +139,13 @@ dialog:has(.loglist){width:min(570px,94vw)}
 .dot.waiting{display:inline-grid;place-items:center;width:16px;height:16px}
 .dot.waiting svg{width:12px;height:12px}
 .listrow.waiting>span:last-child{color:#9a420a;font-weight:650}
-.badge.waiting,.timeNote.pending,#modal .earlyNotice{color:#903e05;background:#fff0da}
+.badge.waiting,.badge.caution,.timeNote.pending,#modal .earlyNotice{color:#903e05;background:#fff0da}
+.timeCaution{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:#ff9d25;color:#472000;font:800 13px/1 "Segoe UI",sans-serif}
+.disc .timeCaution{position:absolute;right:-7px;top:-6px;width:18px;height:18px;box-shadow:0 0 0 1.5px #fff7eb,0 2px 4px #132c26a6}
+.listrow .timeCaution{margin-right:5px}
+.legend:has(#cautionLegend:not([hidden])){column-gap:10px}
+#cautionLegend{color:#944200}
+#pieceTime.pending{font-size:12px}
 .timeNote{color:var(--forest);background:var(--light);font-size:13px;padding:7px 10px;border-radius:8px;margin-top:10px;font-weight:600}
 #modal .earlyNotice{padding:10px 12px;border-radius:9px;align-items:flex-start}
 .minimumLink{display:flex;width:100%;font-size:13px;color:var(--forest);gap:6px;font-weight:500;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);border-radius:0}

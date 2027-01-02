@@ -12,7 +12,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("Biltong Timer")]
 [assembly: AssemblyProduct("Biltong Timer")]
-[assembly: AssemblyVersion("1.10.0.0")]
+[assembly: AssemblyVersion("1.11.0.0")]
 
 internal static class Program
 {
@@ -325,7 +325,11 @@ internal sealed class MainWindow : Form
                     " && document.querySelector('#cabinetInfo').innerText.includes('24.5')"+
                     " && document.querySelector('#cabinetInfo').innerText.includes('52% RH')"+
                     " && document.querySelector('#weigh [name=waterActivity]').value===''"+
-                    " && (()=>{const el=s=>document.querySelector(s);el('[data-hook=A1]').click();el('[data-do=logs]').click();"+
+                    " && (()=>{const el=s=>document.querySelector(s);el('[data-do=batchGraph]').click();"+
+                    "if(document.querySelectorAll('.graphCurve').length!==9)return false;el('[data-do=close]').click();"+
+                    "el('[data-hook=A1]').click();el('[data-do=hookGraph]').click();"+
+                    "if(!el('.graphGoal')||el('.graphCurve').querySelectorAll('circle').length!==2)return false;"+
+                    "el('[data-do=close]').click();el('[data-do=logs]').click();"+
                     "const log=el('#modal').innerText;"+
                     "if(!el('#historyRows .row').innerText.includes('Starting weight')||!log.includes('80 g lost'))return false;"+
                     "el('#modal [data-compare=previous]').click();el('#modal [data-sort=time]').click();"+

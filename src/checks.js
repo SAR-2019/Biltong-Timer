@@ -1,6 +1,5 @@
 // Recipe and drying records. None of these checks approves a batch for eating.
 const precise=n=>n.toLocaleString("en-AU",{maximumFractionDigits:4});
-const reviewLabel="Texture and time targets met - safety unverified";
 function cureFields(c) {
   return `<div class="cureFields">
     <label>Blend name<input id="blendName" maxlength="60" placeholder="Brand or product" value="${html(c?.name??"")}"></label>

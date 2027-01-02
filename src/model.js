@@ -191,10 +191,10 @@ const Model = (() => {
     const left=hours=>clock?Math.max(0,Math.round(hours*3600000)-clock.dried):null;
     const review=left(b.reviewHours), process=b.recipe.process;
     const remaining=left(finishHours(b));
-    return {...clock,review,remaining,pending:remaining!==0,changed:!!process && process.method!==method(b.recipe)};
+    return {...clock,review,remaining,until72:left(72),pending:remaining!==0,changed:!!process && process.method!==method(b.recipe)};
   }
   function dryingHold(b,now=Date.now()) {
-    const waiting=[],early=[];
+    const waiting=[],early=[],cautions=[];
     let shortest=null,lastRemoval=null;
     if (b.reviewHours) for (const [id,h] of Object.entries(b.hooks)) {
       const t=dryingTime(b,h,now);
@@ -205,6 +205,7 @@ const Model = (() => {
         continue;
       }
       if (t.pending) waiting.push(id);
+      else if (t.until72>0 && h.logs.length && h.logs.at(-1).weight<=target(b,h.initial)) cautions.push(id);
       if (t.dried!=null && (shortest==null || t.dried<shortest)) shortest=t.dried;
     }
     const changed=!!b.recipe.process && b.recipe.process.method!==method(b.recipe);
@@ -212,7 +213,7 @@ const Model = (() => {
     // An earlier removal keeps its own clock, without keeping the remaining batch orange.
     const active=shortest??lastRemoval?.dried;
     const phase=blocked?"blocked":active==null?"idle":active<72*3600000?"warning":"clear";
-    return {waiting,early,blocked,changed,phase};
+    return {waiting,early,cautions,blocked,changed,phase};
   }
   function closeBatch(b,stopEarly=false,now=Date.now()) {
     if (b.start==null || b.end!=null || now<b.start) throw Error("Choose an active batch.");
@@ -265,6 +266,29 @@ const Model = (() => {
   function weightChange(base,current) {
     const loss=base-current;
     return {loss,percent:Math.round(Math.abs(loss)*1000/base)/10};
+  }
+  // Use the net meat weights as stored. Stop each line and its rate at the
+  // last reading, even when other pieces have been weighed more recently.
+  function dryingSeries(b,id,clock="dried") {
+    const h=b.hooks[id], points=[];
+    for (const row of history(h)) {
+      const time=row.time??dryingStart(b,h);
+      const {wall,dried}=dryingClock(b,h,time);
+      const ms=clock==="wall"?wall:dried, prev=points.at(-1);
+      const interval=prev?ms-prev.ms:0;
+      points.push({time,wall,dried,ms,weight:row.weight,final:!!row.entry.final,
+        loss:100*(h.initial-row.weight)/h.initial,
+        gramsPerHour:interval>0?(prev.weight-row.weight)*360000/interval:null});
+    }
+    const last=points.at(-1);
+    return {id,points,last,goal:target(b,h.initial),removed:removed(h),
+      percentPerDay:last.ms>0?last.loss*86400000/last.ms:null};
+  }
+  function dryingRanks(series) {
+    const ranked=series.filter(s=>s.percentPerDay!=null).sort((a,b)=>b.percentPerDay-a.percentPerDay);
+    // Group ties at the precision displayed, without dropping a hook.
+    const tiedWith=other=>ranked.filter(s=>s.percentPerDay.toFixed(2)===other.percentPerDay.toFixed(2));
+    return {ranked,fastest:tiedWith(ranked[0]),slowest:tiedWith(ranked.at(-1))};
   }
   // Compare measurements with one another. Corrections, reopening a piece and
   // the passage of time alone must never start a new round of weigh-ins.
@@ -536,7 +560,7 @@ const Model = (() => {
     return data;
   }
   return {standard,maxColumns,maxRows,copyLayout,capacity,coordinate,cells,enabled,positions,alternate,canSpace,
-    history,weightChange,weighingStatus,hookSchedule,dryingStart,checkHangTime,setBatchStart,finishHours,dryingTime,dryingClock,interruptions,pauseDrying,resumeDrying,dryingHold,closeBatch,reopenBatch,
+    history,weightChange,dryingSeries,dryingRanks,weighingStatus,hookSchedule,dryingStart,checkHangTime,setBatchStart,finishHours,dryingTime,dryingClock,interruptions,pauseDrying,resumeDrying,dryingHold,closeBatch,reopenBatch,
     method,validCorrelation,shelfCheck,validCure,cureFigures,
     parseHookWeight,tareOf,removed,removals,earliestRemoval,finishHook,reopenHook,formula,saveRecipe,applyRecipe,scaled,
     distribute,setLayout,correctReading,removeReading,scale,netWeight,read,parseConditions,parseCabinet,visibleCabinet,batch,fresh,keep,target,piece,totals,next,load,log,quantities,validate};

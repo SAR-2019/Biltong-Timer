@@ -372,7 +372,13 @@ dialog:has(.loglist){width:min(570px,94vw)}
 .dot.waiting{display:inline-grid;place-items:center;width:16px;height:16px}
 .dot.waiting svg{width:12px;height:12px}
 .listrow.waiting>span:last-child{color:#9a420a;font-weight:650}
-.badge.waiting,.timeNote.pending,#modal .earlyNotice{color:#903e05;background:#fff0da}
+.badge.waiting,.badge.caution,.timeNote.pending,#modal .earlyNotice{color:#903e05;background:#fff0da}
+.timeCaution{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:#ff9d25;color:#472000;font:800 13px/1 "Segoe UI",sans-serif}
+.disc .timeCaution{position:absolute;right:-7px;top:-6px;width:18px;height:18px;box-shadow:0 0 0 1.5px #fff7eb,0 2px 4px #132c26a6}
+.listrow .timeCaution{margin-right:5px}
+.legend:has(#cautionLegend:not([hidden])){column-gap:10px}
+#cautionLegend{color:#944200}
+#pieceTime.pending{font-size:12px}
 .timeNote{color:var(--forest);background:var(--light);font-size:13px;padding:7px 10px;border-radius:8px;margin-top:10px;font-weight:600}
 #modal .earlyNotice{padding:10px 12px;border-radius:9px;align-items:flex-start}
 .minimumLink{display:flex;width:100%;font-size:13px;color:var(--forest);gap:6px;font-weight:500;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);border-radius:0}
@@ -688,6 +694,70 @@ dialog:has(#layoutForm){width:min(510px,94vw)}
   #dryer #editor .meterField{margin-top:4px}
 }
 
+.meta [data-do=batchGraph]{gap:5px;white-space:nowrap}
+.meta{flex-wrap:wrap;row-gap:4px}
+.hookActions button{white-space:nowrap;gap:5px}
+dialog:has(#graphs){width:min(940px,95vw);max-height:94vh}
+#graphs{font-size:14px}
+.graphToolbar,.graphCaption,#graphChips,#graphReadout{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.graphToolbar{margin-top:14px}
+#graphBack{margin-left:auto}
+#graphFilters .graphToolbar{gap:16px}
+#graphCount{margin:0 auto 0 0}
+#graphFilters [data-filter]{color:var(--forest);font-size:13px}
+#graphFilters [data-filter]:not(:disabled):hover{text-decoration:underline}
+#graphFilters [data-filter]:disabled{color:var(--muted)}
+#graphChips{gap:6px;margin-top:8px;padding:3px;max-height:106px;overflow:auto}
+#graphChips button{border:1px solid var(--line);color:var(--muted);border-radius:20px;min-height:29px;padding:0 10px;gap:6px;font-size:13px}
+#graphChips [aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--series) 45%,white);background:color-mix(in srgb,var(--series) 7%,white)}
+#graphChips [aria-pressed=false] .graphDot{background:transparent}
+#graphChips button:hover{border-color:var(--series)}
+.graphDot{display:inline-block;vertical-align:middle;border-radius:50%;width:10px;height:10px;background:var(--series);border:2px solid var(--series);margin-right:5px}
+#graphChips .graphDot,.graphTable .graphDot{margin:0}
+.graphBehind{color:var(--red)}
+.graphSummary{margin:14px 0 17px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--light);padding:12px 0;border-radius:12px}
+.graphSummary>div{padding:0 18px}
+.graphSummary>div+div{border-left:1px solid #cedfd5}
+.graphSummary strong{display:block;font-size:20px;line-height:1.35;color:var(--forest);margin-block:3px}
+.graphSummary small{color:#4e655d}
+.graphCaption{justify-content:space-between}
+.graphCaption span{font-size:13px;color:#8e510f;font-weight:600}
+.graphCaption span::before{content:"";display:inline-block;width:25px;border-top:2px dashed #aa631b;vertical-align:middle;margin-right:7px}
+.graphCanvas{width:100%;display:block;fill:var(--muted);font-size:12px;margin-top:6px;cursor:crosshair}
+.graphCanvas:focus-visible{outline:2px solid #cc873c;outline-offset:3px;border-radius:6px}
+.graphAxis{text-align:center}
+.graphCurve.dim{opacity:.18}
+#graphReadout{background:var(--paper);border-radius:8px;padding:10px 14px;margin-top:9px;gap:5px 18px;color:#435b53;font-size:13px}
+#graphReadout b,#graphReadout strong{color:var(--ink)}
+.graphTip{font-size:13px;margin:10px 0}
+.graphEmpty{border:1px dashed var(--line);border-radius:10px;padding:42px 18px;text-align:center}
+.graphTable{overflow-x:auto}
+.graphTable table{width:100%;border-collapse:collapse;text-align:right;font-size:13px;white-space:nowrap}
+.graphTable th,.graphTable td{padding:9px;border-bottom:1px solid var(--line);font-weight:450}
+.graphTable th:first-child{text-align:left}
+.graphTable thead th{background:var(--paper);font-weight:600}
+.graphTable tbody tr:hover{background:#f7faf8}
+.graphTable small{display:inline;margin-left:5px}
+@media(max-height:800px){
+  dialog:has(#graphs){padding-block:13px}
+  .graphCanvas{max-height:235px}
+  .graphToolbar,.graphSummary{margin-block:8px}
+  .graphSummary{padding-block:8px}
+}
+@media(max-width:600px){
+  .graphSummary>div{padding:0 8px}
+  .graphSummary strong{font-size:16px}
+  .graphSummary small{font-size:12px}
+  #graphs .seg button{padding:0 8px}
+  #graphBack{margin-left:0}
+  .graphToolbar{gap:6px}
+  .graphTable small{display:block;margin:0}
+  .graphCaption{font-size:13px}
+}
+@media(max-width:400px){
+  .hookActions button svg{display:none}
+}
+
 #report{display:none}
 @page{size:A4;margin:12mm 13mm 15mm;background:white;
   @bottom-left{content:"BILTONG TIMER    /    BATCH RECORD";font:600 8pt "Segoe UI",sans-serif;color:#49665c}
@@ -778,6 +848,7 @@ Biltong Timer</div>
         <span data-help="drying"><b class="dot drying"></b>Drying</span>
         <span data-help="waiting" id="waitingLegend" hidden><b class="dot waiting"><i data-icon="Check"></i></b>Time pending</span>
         <span data-help="reached"><b class="dot reached"></b>Weight only</span>
+        <span data-help="caution" id="cautionLegend" hidden><b class="timeCaution" aria-hidden="true">!</b>Under 72 h</span>
         <span id="removedLegend" hidden><b class="dot removed"></b>Removed</span>
       </div>
     </article>
@@ -818,9 +889,11 @@ Biltong Timer</div>
         <p>A clock on a hook means its last reading is more than six hours behind the newest weight in the batch. Select <b>Next</b> beside the count to jump between these hooks. Starting and removal weights count as readings. Empty and removed hooks never need a weigh-in. If you leave the dryer overnight, the clocks stay the same until a reading changes.</p>
         <p>Open <b>Weigh-ins</b> for the history, oldest first. Use the arrows to reverse the order or sort by meat weight. Under <b>Loss since</b>, choose <b>Start</b> or <b>Previous weigh-in</b>. Grams and percentages use the selected meat weight as the comparison. The previous reading always follows measurement time, even when the rows are sorted differently.</p>
         <p>PDF and CSV batch exports show both comparisons for each weigh-in and removal. A negative loss indicates a gain.</p>
+        <p>Choose <b>Graph</b> on a loaded hook to see meat weight, percentage lost or the loss rate between readings. A falling rate means the piece is losing fewer grams per hour. Use <b>Batch graph</b> beside the timer to compare hooks. Select a hook label to hide or show its line. Choose <b>Fastest + slowest</b> to isolate the two extremes.</p>
+        <p><b>Active time</b> excludes pauses and time off the hook. <b>Elapsed</b> includes them. Each line stops at its last reading. The comparison uses the average percentage of starting meat weight lost per 24 hours on the selected clock.</p>
         <p>To correct a reading, select the pencil beside <b>Start</b> or <b>Latest</b>. For an earlier entry, open <b>Weigh-ins</b> and select its pencil. Edits preserve the original time and all other readings. Reopen a finished batch before editing.</p>
         <h3>Take a piece out</h3>
-        <p>Choose <b>Drying target → Earliest review</b> or the batch pencil to set the active hours before review. The default 48 h is a texture checkpoint. Set the default for new batches in <b>Options → Defaults</b>. An orange tick means the weight target is met but time is pending. A green tick means both targets are met. Safety remains unverified.</p>
+        <p>Choose <b>Drying target → Earliest review</b> or the batch pencil to set the active hours before review. The default 48 h is a texture checkpoint. Set the default for new batches in <b>Options → Defaults</b>. An orange tick means the weight target was reached before the time checkpoint. The tick turns green once the checkpoint and any recipe minimum have passed. An orange <b>!</b> stays on the green tick until that piece reaches 72 active hours. Safety remains unverified.</p>
         <p>Use <b>Recipe → Process minimum</b> only with evidence for the exact recipe, thickness, cabinet and conditions. Save the recipe to reuse that reference. The later of review time and process minimum applies. Record any breaks under <b>Pause / log</b>. Interrupted processes need separate review.</p>
         <p>Each timer starts when you log that piece, or at a later corrected batch start. Older hooks missing a hang time use the batch start. Time out of the dryer and time in a closed batch are excluded. The red clock for an older weigh-in is separate.</p>
         <p>If you recorded the weights later, use the batch pencil, set <b>Drying started</b> in local time and select <b>Apply hang time to all loaded hooks</b>. This includes removed pieces and keeps the weight history. To correct just one hang time, use the pencil beside its <b>Start</b> weight.</p>
@@ -933,6 +1006,7 @@ SOFTWARE.
 </template>
 <script>// Selected Lucide icons, see Lucide-LICENSE.txt, plus a custom hook.
 const icons = {
+  ChartLine:'<path d="M3 3v18h18M7 14l4-5 4 3 6-8"/>',
   "Hook": "<path d=\"M14 6v10a5.5 5.5 0 1 1-11 0v-4l4 4\"/><circle cx=\"14\" cy=\"4\" r=\"2.4\"/><path d=\"M14 8c0 2.8 5 2 5 6\"/>",
   "Plus": "<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>",
   "Pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>",
@@ -1198,10 +1272,10 @@ const Model = (() => {
     const left=hours=>clock?Math.max(0,Math.round(hours*3600000)-clock.dried):null;
     const review=left(b.reviewHours), process=b.recipe.process;
     const remaining=left(finishHours(b));
-    return {...clock,review,remaining,pending:remaining!==0,changed:!!process && process.method!==method(b.recipe)};
+    return {...clock,review,remaining,until72:left(72),pending:remaining!==0,changed:!!process && process.method!==method(b.recipe)};
   }
   function dryingHold(b,now=Date.now()) {
-    const waiting=[],early=[];
+    const waiting=[],early=[],cautions=[];
     let shortest=null,lastRemoval=null;
     if (b.reviewHours) for (const [id,h] of Object.entries(b.hooks)) {
       const t=dryingTime(b,h,now);
@@ -1212,6 +1286,7 @@ const Model = (() => {
         continue;
       }
       if (t.pending) waiting.push(id);
+      else if (t.until72>0 && h.logs.length && h.logs.at(-1).weight<=target(b,h.initial)) cautions.push(id);
       if (t.dried!=null && (shortest==null || t.dried<shortest)) shortest=t.dried;
     }
     const changed=!!b.recipe.process && b.recipe.process.method!==method(b.recipe);
@@ -1219,7 +1294,7 @@ const Model = (() => {
     // An earlier removal keeps its own clock, without keeping the remaining batch orange.
     const active=shortest??lastRemoval?.dried;
     const phase=blocked?"blocked":active==null?"idle":active<72*3600000?"warning":"clear";
-    return {waiting,early,blocked,changed,phase};
+    return {waiting,early,cautions,blocked,changed,phase};
   }
   function closeBatch(b,stopEarly=false,now=Date.now()) {
     if (b.start==null || b.end!=null || now<b.start) throw Error("Choose an active batch.");
@@ -1272,6 +1347,29 @@ const Model = (() => {
   function weightChange(base,current) {
     const loss=base-current;
     return {loss,percent:Math.round(Math.abs(loss)*1000/base)/10};
+  }
+  // Use the net meat weights as stored. Stop each line and its rate at the
+  // last reading, even when other pieces have been weighed more recently.
+  function dryingSeries(b,id,clock="dried") {
+    const h=b.hooks[id], points=[];
+    for (const row of history(h)) {
+      const time=row.time??dryingStart(b,h);
+      const {wall,dried}=dryingClock(b,h,time);
+      const ms=clock==="wall"?wall:dried, prev=points.at(-1);
+      const interval=prev?ms-prev.ms:0;
+      points.push({time,wall,dried,ms,weight:row.weight,final:!!row.entry.final,
+        loss:100*(h.initial-row.weight)/h.initial,
+        gramsPerHour:interval>0?(prev.weight-row.weight)*360000/interval:null});
+    }
+    const last=points.at(-1);
+    return {id,points,last,goal:target(b,h.initial),removed:removed(h),
+      percentPerDay:last.ms>0?last.loss*86400000/last.ms:null};
+  }
+  function dryingRanks(series) {
+    const ranked=series.filter(s=>s.percentPerDay!=null).sort((a,b)=>b.percentPerDay-a.percentPerDay);
+    // Group ties at the precision displayed, without dropping a hook.
+    const tiedWith=other=>ranked.filter(s=>s.percentPerDay.toFixed(2)===other.percentPerDay.toFixed(2));
+    return {ranked,fastest:tiedWith(ranked[0]),slowest:tiedWith(ranked.at(-1))};
   }
   // Compare measurements with one another. Corrections, reopening a piece and
   // the passage of time alone must never start a new round of weigh-ins.
@@ -1543,7 +1641,7 @@ const Model = (() => {
     return data;
   }
   return {standard,maxColumns,maxRows,copyLayout,capacity,coordinate,cells,enabled,positions,alternate,canSpace,
-    history,weightChange,weighingStatus,hookSchedule,dryingStart,checkHangTime,setBatchStart,finishHours,dryingTime,dryingClock,interruptions,pauseDrying,resumeDrying,dryingHold,closeBatch,reopenBatch,
+    history,weightChange,dryingSeries,dryingRanks,weighingStatus,hookSchedule,dryingStart,checkHangTime,setBatchStart,finishHours,dryingTime,dryingClock,interruptions,pauseDrying,resumeDrying,dryingHold,closeBatch,reopenBatch,
     method,validCorrelation,shelfCheck,validCure,cureFigures,
     parseHookWeight,tareOf,removed,removals,earliestRemoval,finishHook,reopenHook,formula,saveRecipe,applyRecipe,scaled,
     distribute,setLayout,correctReading,removeReading,scale,netWeight,read,parseConditions,parseCabinet,visibleCabinet,batch,fresh,keep,target,piece,totals,next,load,log,quantities,validate};
@@ -1713,6 +1811,7 @@ function heading() {
       <div class="meta">
         <span data-help="batchDate">${icon("CalendarDays",16)} ${dateText(b.start ?? b.created)}</span>
         <span id="clock"></span>
+        <button type="button" class="link" data-do="batchGraph" aria-haspopup="dialog" ${t.count?"":"disabled"}>${icon("ChartLine",16)}Batch graph</button>
       </div>
     </div>
     <button data-do="report" class="outline exportBatch">${icon("FileDown",17)}Export batch</button>
@@ -1865,7 +1964,7 @@ function backups() {
       <button data-do="openFolder" class="link">${icon("FolderOpen",16)}Open data folder</button></div>`:""}
     <button class="primary full" data-do="export">${icon("Download")}Export all batches and recipes</button>
     <button class="outline full" data-do="import">${icon("Upload")}Restore from backup</button>
-    <button class="link full" data-do="licenses">Biltong Timer 1.10 · Licences</button>`);
+    <button class="link full" data-do="licenses">Biltong Timer 1.11 · Licences</button>`);
 }
 function exportData() {
   const json = JSON.stringify(state,null,2);
@@ -2151,10 +2250,13 @@ function layoutOptions() {
 }
 actions.options=layoutOptions;
 
+function caution(p) {
+  return !!(p?.reached && !p.removedAt && p.timing && !p.timing.pending && p.timing.until72>0);
+}
 function hookStatus(p) {
   if (!p) return "Empty";
   if (p.removedAt) return p.timing?.pending?"Removed early":"Removed";
-  if (p.reached) return p.timing?.pending?"Time pending":p.timing?"Targets met":"Weight only";
+  if (p.reached) return p.timing?.pending?"Time pending":!p.timing?"Weight only":caution(p)?"Under 72 h":"72 h+";
   return b.end?"Recorded":"Drying";
 }
 function activeHours(ms) {
@@ -2166,25 +2268,31 @@ function timeText(p) {
   if (!t) return "No review checkpoint recorded";
   if (t.remaining==null) return "No loading time · Log a weight to start";
   const active=activeHours(t.dried)+" active";
-  if (!t.pending) return (p.reached?reviewLabel:"Time target met · "+active)+(t.changed?" · Review recipe changes":"");
+  if (!t.pending) {
+    const time=caution(p) && !b.end?activeHours(t.until72+59999)+" to 72 h":active;
+    return (p.reached?"Weight met · "+time+" · Safety unverified":"Time checkpoint reached · "+active)+
+      (t.changed?" · Review recipe changes":"");
+  }
   if (p.removedAt || b.end) return activeHours(t.remaining+59999)+" short of time target";
   const left=t.review||t.remaining, goal=t.review?"review":b.recipe.process?.hours>=48?"recipe minimum":"finish";
   return active+" · "+activeHours(left+59999)+" to "+goal+(b.pausedAt!=null?" · Paused":"");
 }
-let waitingHooks="";
+// Refresh on each piece's transition, even when another piece keeps the
+// batch in the same phase. Do not recreate a partially completed weigh-in.
+const clockKey=hold=>hold.waiting.join()+"|"+hold.cautions.join();
+let rackClock="";
 function updateBatchClock() {
   const clock=Model.dryingClock(b);
   if (clock && $("#activeTime")) $("#activeTime").textContent=activeHours(clock.dried)+" active · "+activeHours(clock.interrupted)+" interrupted";
 }
 function refreshDryingTime() {
   updateBatchClock();
-  const waiting=Model.dryingHold(b).waiting.join();
-  if (waiting!==waitingHooks) {
+  if (clockKey(Model.dryingHold(b))!==rackClock) {
     rack();
     const p=Model.piece(b,selected), badge=$("#editor .badge");
     if (badge) {
-      badge.className="badge "+colour(p);
-      badge.dataset.help=colour(p);
+      badge.className="badge "+badgeState(p);
+      badge.dataset.help=badgeState(p);
       badge.textContent=hookStatus(p);
     }
     const remove=$("#editor [data-do=finishHook]");
@@ -2192,7 +2300,7 @@ function refreshDryingTime() {
   }
   const p=Model.piece(b,selected), el=$("#pieceTime");
   if (el && p?.timing) {
-    el.classList.toggle("pending",p.timing.pending);
+    el.classList.toggle("pending",p.timing.pending || caution(p));
     el.textContent=timeText(p);
   }
   if (p && $("#shelfStatus")) $("#shelfStatus").textContent=Model.shelfCheck(b,p).label;
@@ -2212,6 +2320,8 @@ function meterField(values) {
   </label>`;
 }
 function colour(p) {return !p ? "empty" : p.removedAt ? "removed" : p.reached ? (p.timing?.pending?"waiting":"reached") : "drying";}
+const badgeState=p=>caution(p)?"caution":colour(p);
+const cautionMark=p=>caution(p)?'<span class="timeCaution" aria-hidden="true">!</span>':"";
 let round;
 function behindText(id) {
   const time=round.times[id];
@@ -2246,7 +2356,7 @@ function hookTip(el,box) {
         p.logs.length ? `<div>Latest · ${basis()} <b>${reading(p.last)}</b></div>` : "") :
     `<small>${b.end ? "No strip recorded" : "Select to add a strip"}</small>`);
   const climate=climateText((p?.logs.at(-1)??p)?.conditions);
-  if (p?.timing) box.insertAdjacentHTML("beforeend",`<small>Hung · ${stamp(Model.dryingStart(b,p))}${p.loadedAt==null?" (batch start)":""}</small><small class="timeNote ${p.timing.pending?"pending":""}">${timeText(p)}</small>`);
+  if (p?.timing) box.insertAdjacentHTML("beforeend",`<small>Hung · ${stamp(Model.dryingStart(b,p))}${p.loadedAt==null?" (batch start)":""}</small><small class="timeNote ${p.timing.pending || caution(p)?"pending":""}">${timeText(p)}</small>`);
   if (climate) box.insertAdjacentHTML("beforeend",`<small>Recorded · ${climate}</small>`);
   if (p && !p.removedAt && round.times[id]!=null)
     box.insertAdjacentHTML("beforeend",`<small>Last reading · ${stamp(round.times[id])}</small>`);
@@ -2258,7 +2368,7 @@ function hookButton(id) {
   const p = Model.piece(b,id);
   const skip = b.spaced && !Model.alternate(id) && !p;
   return `<button data-hook="${id}" class="hook ${colour(p)} ${skip?"skipped":""}" aria-pressed="${selected===id}" aria-label="${description(id,p)}">
-    <span class="disc">${p?.removedAt?icon("Archive",19):p ? (p.reached ? icon("Check",21) : icon("Beef",20)) : icon("Plus",18)}${clockBadge(id)}</span>
+    <span class="disc">${p?.removedAt?icon("Archive",19):p ? (p.reached ? icon("Check",21) : icon("Beef",20)) : icon("Plus",18)}${clockBadge(id)}${cautionMark(p)}</span>
     <span class="coord">${id}${p ? `<small>${reading(p.goal)}</small>` : ""}</span>
   </button>`;
 }
@@ -2271,9 +2381,11 @@ $("#loadedOnly").onchange = () => {
 };
 function rack() {
   hideTip();
-  waitingHooks=Model.dryingHold(b).waiting.join();
+  const hold=Model.dryingHold(b);
+  rackClock=clockKey(hold);
   $("#waitingLegend").hidden=!b.reviewHours;
-  $(".legend .reached").parentNode.lastChild.textContent=b.reviewHours?"Targets met":"Weight only";
+  $("#cautionLegend").hidden=!hold.cautions.length;
+  $(".legend .reached").parentNode.lastChild.textContent=b.reviewHours?"Weight met":"Weight only";
   round=Model.weighingStatus(b);
   weighReminder();
   const area = $("#rack");
@@ -2317,7 +2429,7 @@ function rack() {
     const row = (id,p) => `<button class="listrow ${colour(p)}" data-hook="${id}" aria-pressed="${selected===id}" aria-label="${description(id,p)}">
         <span class="listId"><b class="dot ${colour(p)}"></b>${id}${clockBadge(id)}</span>
         <span>${reading(p?.initial)}</span><span>${p?.logs.length?reading(p.last):"—"}</span>
-        <strong>${reading(p?.goal)}</strong><span>${hookStatus(p)}</span></button>`;
+        <strong>${reading(p?.goal)}</strong><span>${cautionMark(p)}${hookStatus(p)}</span></button>`;
     area.innerHTML = `<div class="list">
       <div class="listrow titles"><span>Hook</span><span>Start</span><span>Latest</span><span>Target</span><span>Status</span></div>
       ${ids.filter(id=>!filter.checked || hanging(id)).map(id=>row(id,Model.piece(b,id))).join("")}</div>`;
@@ -2452,14 +2564,14 @@ function editor() {
       </select></div>` : ""}
   </form>`;
   $("#editor").innerHTML = `<div class="row">
-    <h2>${icon("Hook",22)}Hook ${selected} <span data-help="${colour(p)}" class="badge ${colour(p)}">${hookStatus(p)}</span></h2>
+    <h2>${icon("Hook",22)}Hook ${selected} <span data-help="${badgeState(p)}" class="badge ${badgeState(p)}">${hookStatus(p)}</span></h2>
     <div class="arrows">${button("prev","ChevronLeft",p?"Previous loaded hook":"Previous hook")}${button("next","ChevronRight",p?"Next loaded hook":"Next hook")}</div>
     </div>
     <div class="row scaleMode"><span>On the scale</span><div class="seg" role="group" aria-label="On the scale">
       <button data-do="meat" aria-pressed="${!b.withHook}">Meat only</button>
       <button data-do="hook" aria-pressed="${b.withHook}">With ${grams(b.hookWeight)} hook</button>
     </div></div>${initial}
-    ${p?.timing?`<div class="timeNote ${p.timing.pending?"pending":""}" data-help="pieceTime" id="pieceTime">${timeText(p)}</div>`:""}
+    ${p?.timing?`<div class="timeNote ${p.timing.pending || caution(p)?"pending":""}" data-help="pieceTime" id="pieceTime">${timeText(p)}</div>`:""}
     ${p?`<button data-do="shelf" class="shelfLink"><span>Shelf stability</span><strong id="shelfStatus">${Model.shelfCheck(b,p,b.end??Date.now()).label}</strong>${icon("ChevronRight",14)}</button>`:""}
     ${p?.removedAt ? `${lossControls()}<div class="removalSummary" data-help="removed"><strong>${grams(p.last)} final meat</strong>
       <div id="finalChange" aria-live="polite"></div>
@@ -2467,6 +2579,7 @@ function editor() {
       ${b.end?"":`<button class="outline full" data-do="reopenHook">${icon("RotateCcw",16)}Reopen hook</button>`}` :
       b.end ? `<p>Batch ${b.stoppedEarly?"stopped early":"finished"}. Reopen it to edit hook weights.</p><button class="primary full" data-do="finish">Reopen batch</button>` : entry}
     ${p ? `<div class="hookActions"><button class="link" data-do="logs">${icon("History",16)}Weigh-ins (${p.logs.length})</button>
+    <button type="button" class="link" data-do="hookGraph" aria-haspopup="dialog" aria-label="Hook ${selected} graph">${icon("ChartLine",16)}Graph</button>
     ${!b.end?`<button class="link" data-do="editStart">${icon("Pencil",14)}Edit start</button>`:""}</div>`:""}`;
   const prior=p?.logs.at(-2)?.weight??p?.initial;
   if (p?.removedAt) {
@@ -2753,6 +2866,289 @@ Object.assign(actions,{
   })
 });
 
+// Graphs are read-only views. Selections live only while the dialog is open.
+const graphColours=["#126754","#b65413","#2968b0","#8a4d9e","#aa345b","#628022","#087f91","#776036","#4b4db0","#b32f27","#39764d","#9d6710","#0075b5","#75526a","#646d78"];
+const graphDot=s=>`<i class="graphDot" style="--series:${s.colour}"></i>${s.id}`;
+const graphPct=n=>n==null?"—":num(n)+"%";
+const graphNumber=n=>n!==0 && Math.abs(n)<.1?String(Number(n.toPrecision(2))):num(n);
+const graphRate=n=>n==null?"—":graphNumber(n)+" g/h";
+
+function graphSummary(series,single,ranks) {
+  const metric=(label,value,note)=>`<div><small>${label}</small><strong>${value}</strong><small>${note}</small></div>`;
+  if (single || series.length===1) {
+    const {points,last,goal}=series[0], start=points[0].weight;
+    const rate=last.gramsPerHour, prev=points.at(-2)?.gramsPerHour;
+    const change=rate==null?"Needs a timed interval":rate<0?"Weight increased":prev==null?"Since previous reading":
+      `${graphRate(rate)===graphRate(prev)?"Steady":rate<prev?"Slower":"Faster"} · was ${graphRate(prev)}`;
+    return metric(series[0].removed?"Final weight":points.length>1?"Latest weight":"Starting weight",grams(last.weight),
+      last.weight<=goal?"At target weight":grams(last.weight-goal)+" to target")+
+      metric("Lost since start",graphPct(last.loss),grams(start-last.weight)+" of "+grams(start))+
+      metric("Latest loss rate",graphRate(rate),change);
+  }
+  const {ranked,fastest,slowest}=ranks;
+  const extreme=(label,items)=>{
+    const ids=items.length>3?items.length+" tied":items.map(graphDot).join(" ");
+    return metric(label,ids,graphPct(items[0].percentPerDay)+" per 24 hours");
+  };
+  const comparison=ranked.length>=2?extreme("Fastest",fastest)+extreme("Slowest",slowest):
+    metric("Hooks with rates",ranked.length+" of "+series.length,"Need 2 to compare")+
+    metric("Total loss",grams(series.reduce((sum,s)=>sum+s.points[0].weight-s.last.weight,0)),"Across selected hooks");
+  return comparison+
+    metric("At target weight",series.filter(s=>s.points.length>1 && s.last.weight<=s.goal).length+" of "+series.length,
+      (100-Model.keep(b))+"% loss target");
+}
+
+function graphTable(series,single,clock,{ranked}) {
+  const table=(head,rows)=>`<div class="graphTable"><table><thead><tr>${head.map(t=>`<th scope="col">${t}</th>`).join("")}</tr></thead>
+    <tbody>${rows.join("")}</tbody></table></div>`;
+  const name=clock==="active"?"Active":"Elapsed";
+  if (single) {
+    const {points}=series[0];
+    return table(["Reading",name+" time","Meat","Lost since start","Since previous","Loss rate"],points.map((p,i)=>{
+      const delta=i?points[i-1].weight-p.weight:null;
+      const label=i?(p.final?"Removal":"Weigh-in"):"Start";
+      return `<tr><th scope="row">${label} <small>${stamp(p.time)}</small></th>
+        <td>${activeHours(p.ms)}</td><td>${grams(p.weight)}</td><td>${graphPct(p.loss)}</td>
+        <td>${delta<0?grams(-delta)+" gain":grams(delta)}</td><td>${graphRate(p.gramsPerHour)}</td></tr>`;
+    }));
+  }
+  return table(["Hook","Last reading",name+" time","Meat","Lost","Avg. loss / 24 h"],[...ranked,...series.filter(s=>s.percentPerDay==null)].map(s=>
+    `<tr data-series="${s.id}"><th scope="row"><button class="link" data-detail="${s.id}" data-help="graphDetail">${graphDot(s)} ${icon("ChartLine",14)}</button></th>
+      <td>${s.behind?`<span class="graphBehind" data-help="weighReminder">${icon("Clock3",15)}</span> `:""}${stamp(s.last.time)}${s.removed?" · Removed":s.points.length===1?" · Start":""}</td>
+      <td>${activeHours(s.last.ms)}</td><td>${grams(s.last.weight)}</td><td>${graphPct(s.last.loss)}</td><td>${graphPct(s.percentPerDay)}</td></tr>`));
+}
+
+function openGraph(hook=null) {
+  const ids=Model.positions(b).filter(id=>b.hooks[id]);
+  if (!ids.length) return;
+  const shown=new Set(ids), behind=new Set(Model.weighingStatus(b).behind);
+  let metric=hook?"weight":"loss", batchMetric="loss", clock="dried";
+  const toggle=(kind,key,label,help)=>`<button type="button" data-${kind}="${key}" data-help="${help}">${label}</button>`;
+  modal("Drying graph",`<div id="graphs">
+    <div class="graphToolbar">
+      <div class="seg" role="group" aria-label="Graph measurement">
+        ${toggle("metric","weight","Weight","graphWeight")}
+        ${toggle("metric","loss","Loss %","graphLoss")}
+        ${toggle("metric","rate","Rate","graphRate")}
+      </div>
+      <div class="seg" role="group" aria-label="Time scale">
+        ${toggle("clock","dried","Active time","graphActive")}
+        ${toggle("clock","wall","Elapsed","graphWall")}
+      </div>
+      <button class="link" data-help="batchGraph" id="graphBack">${icon("ChevronLeft",15)}Batch graph</button>
+    </div>
+    <div id="graphFilters">
+      <div class="graphToolbar"><strong id="graphCount"></strong>
+        ${toggle("filter","all","All","graphAll")}
+        ${!b.end && Model.removals(b).length?toggle("filter","hanging","In dryer","graphHanging"):""}
+        ${toggle("filter","extremes","Fastest + slowest","graphExtremes")}
+        ${toggle("filter","none","Clear","graphClear")}
+      </div>
+      <div id="graphChips" role="group" aria-label="Hooks to compare"></div>
+    </div>
+    <div id="graphResult"></div>
+  </div>`);
+  const root=$("#graphs"), result=$("#graphResult"), chips=$("#graphChips");
+  let series, visible, ranks;
+  function loadSeries() {
+    series=ids.map((id,i)=>({...Model.dryingSeries(b,id,clock),behind:behind.has(id),
+      colour:graphColours[i]??`hsl(${(i*137.508)%360} 64% 35%)`}));
+  }
+  loadSeries();
+  chips.innerHTML=series.map(s=>`<button data-curve="${s.id}" data-help="graphToggle" style="--series:${s.colour}">${graphDot(s)}${s.removed?icon("Archive",13):""}${s.behind?`<span class="graphBehind">${icon("Clock3",13)}</span>`:""}</button>`).join("");
+
+  function paint() {
+    visible=series.filter(s=>hook?s.id===hook:shown.has(s.id));
+    const time=clock==="wall"?"elapsed":"active";
+    $("#dialogName").textContent=hook?"Hook "+hook+" · Drying graph":b.name+" · Batch graph";
+    $("#graphFilters").hidden=!!hook;
+    $("#graphBack").hidden=!hook;
+    $("#graphCount").textContent=shown.size+" of "+ids.length+" hooks";
+    ranks=Model.dryingRanks(visible);
+    const {ranked,fastest,slowest}=ranks;
+    $("#graphs [data-filter=extremes]").disabled=ranked.length<2 || fastest.length+slowest.length>=visible.length || fastest.length===ranked.length;
+    $("#graphs [data-metric=rate]").hidden=!hook;
+    for (const el of root.querySelectorAll("[data-metric],[data-clock],[data-curve]")) {
+      const d=el.dataset;
+      el.setAttribute("aria-pressed",String(d.curve?shown.has(d.curve):d.metric?metric===d.metric:clock===d.clock));
+    }
+    if (!visible.length) {
+      result.innerHTML='<p class="graphEmpty">Select a hook above to draw its curve.</p>';
+      return;
+    }
+    const hasLogs=visible.some(s=>s.points.length>1);
+    const tip=!hasLogs?"Log a weigh-in to see the drying curve.":hook?
+      "Rates use the time between consecutive readings. A negative rate means weight gain.":
+      "Ranked by the percentage of starting weight lost per 24 "+time+" hours through each hook’s last reading. Select a hook below for its graph.";
+    result.innerHTML=`<div class="graphSummary" aria-live="polite">${graphSummary(visible,hook,ranks)}</div>
+      <div id="graphPlot"></div><p class="graphTip">${tip}</p>${graphTable(visible,hook,time,ranks)}`;
+    draw();
+  }
+  function draw() {
+    if (visible.length) drawGraph($("#graphPlot"),visible,metric,clock);
+  }
+  root.onclick=e=>{
+    const el=e.target.closest("button");
+    if (!el) return;
+    const d=el.dataset;
+    if (d.filter) {
+      shown.clear();
+      if (d.filter==="extremes") {
+        for (const s of [...ranks.fastest,...ranks.slowest]) shown.add(s.id);
+      } else {
+        for (const s of series) if (d.filter==="all" || d.filter==="hanging" && !s.removed) shown.add(s.id);
+      }
+    } else if (d.curve) {
+      if (shown.has(d.curve)) shown.delete(d.curve);
+      else shown.add(d.curve);
+    } else if (d.metric) metric=d.metric;
+    else if (d.clock) {clock=d.clock;loadSeries();}
+    else if (d.detail || el.id==="graphBack") {
+      if (d.detail) {batchMetric=metric;hook=d.detail;metric="weight";}
+      else {hook=null;metric=batchMetric;}
+      dialog.scrollTop=0;
+    } else return;
+    paint();
+    if (d.detail) $("#graphBack").focus();
+    if (el.id==="graphBack") $("#graphs [data-metric][aria-pressed=true]").focus();
+  };
+  paint();
+  let width=root.clientWidth;
+  const observer=new ResizeObserver(()=>{
+    if (root.clientWidth!==width && dialog.open) {width=root.clientWidth;draw();}
+  });
+  observer.observe(root);
+  dialog.addEventListener("close",()=>observer.disconnect(),{once:true});
+}
+Object.assign(actions,{batchGraph:()=>openGraph(),hookGraph:()=>openGraph(selected)});
+
+function graphAxis(lo,hi,count) {
+  const raw=(hi-lo || Math.abs(hi)*.1 || 1)/count;
+  const unit=10**Math.floor(Math.log10(raw));
+  const step=([1,2,2.5,5,10].find(n=>n*unit>=raw)??10)*unit;
+  const first=Math.floor(lo/step), last=Math.max(first+1,Math.ceil(hi/step));
+  const ticks=Array.from({length:last-first+1},(_,i)=>(first+i)*step);
+  return {ticks,min:ticks[0],max:ticks.at(-1)};
+}
+
+function drawGraph(host,series,metric,clock) {
+  const rate=metric==="rate", loss=metric==="loss", single=series.length===1;
+  const target=loss?100-Model.keep(b):!rate && single?series[0].goal/10:null;
+  const title=loss?"Weight lost (%)":rate?"Loss rate (g/h)":"Meat weight (g)";
+  const value=p=>loss?p.loss:rate?p.gramsPerHour:p.weight/10;
+  const width=Math.max(220,host.clientWidth), compact=width<530, height=compact?215:245;
+  let lo=target??Infinity, hi=target??-Infinity, end=0;
+  for (const s of series) {
+    end=Math.max(end,s.last.ms);
+    for (const p of s.points) {
+      const n=value(p);
+      if (n!=null) {lo=Math.min(lo,n);hi=Math.max(hi,n);}
+    }
+  }
+  if (!Number.isFinite(lo)) {
+    host.innerHTML='<p class="graphEmpty">A rate needs two readings with time between them. Try Elapsed if the dryer was paused.</p>';
+    return;
+  }
+  if (rate) {lo=Math.min(0,lo);hi=Math.max(0,hi);}
+  const unit=end>0 && end<60000?1000:end>0 && end<3600000?60000:3600000;
+  const timeName=clock==="wall"?"Elapsed":"Active";
+  const xTitle=`${timeName} time since hanging (${unit===1000?"s":unit===60000?"min":"h"})`;
+  const xAxis=graphAxis(0,end/unit||1,compact?4:8), yAxis=graphAxis(lo,hi,5);
+  const left=Math.max(34,...yAxis.ticks.map(t=>graphNumber(t).length*7+14)), right=width-(single || compact?16:40);
+  const bottom=height-29, top=13;
+  const x=ms=>left+(right-left)*(ms/unit)/xAxis.max;
+  const y=n=>bottom-(bottom-top)*(n-yAxis.min)/(yAxis.max-yAxis.min);
+  const xGrid=xAxis.ticks.map(t=>`<g transform="translate(${x(t*unit)} 0)">
+    <path d="M0 ${top}V${bottom}" stroke="#edf0ec"/><text y="${height-7}" text-anchor="middle">${graphNumber(t)}</text></g>`).join("");
+  const yGrid=yAxis.ticks.map(t=>`<g transform="translate(0 ${y(t)})">
+    <path d="M${left} 0H${right}" stroke="${t===0?"#bdcdc5":"#dfe6e1"}"/><text x="${left-9}" y="4" text-anchor="end">${graphNumber(t)}</text></g>`).join("");
+  const labels=[], marks=[];
+  const curves=series.map(s=>{
+    const dots=[];
+    let line="", jumps="";
+    for (const [i,p] of s.points.entries()) {
+      const n=value(p);
+      if (n==null) continue;
+      const cx=x(p.ms),cy=y(n);
+      // Each rate describes the whole preceding interval. Never smooth a
+      // transition or infer a rate across a zero-duration interval.
+      line+=rate?`M${x(s.points[i-1].ms)} ${cy}H${cx}`:`${i?"L":"M"}${cx} ${cy}`;
+      const from=rate?x(s.points[i-1].ms):cx;
+      if (rate && s.points[i-1].gramsPerHour!=null) jumps+=`M${from} ${y(s.points[i-1].gramsPerHour)}V${cy}`;
+      marks.push({s,p,cx,cy,from});
+      dots.push(`<circle cx="${cx}" cy="${cy}" r="${p===s.last?4.4:3.5}" fill="${p===s.last?s.colour:"white"}" stroke="${s.colour}" stroke-width="2"/>`);
+    }
+    const last=marks.at(-1);
+    let tag="";
+    if (!single && !compact && !labels.some(l=>Math.abs(l.cy-last.cy)<15 && Math.abs(l.cx-last.cx)<34)) {
+      labels.push(last);
+      tag=`<text x="${last.cx+8}" y="${last.cy+4}" fill="${s.colour}" font-weight="700" stroke="white" stroke-width="3" paint-order="stroke">${s.id}</text>`;
+    }
+    return `<g class="graphCurve" data-series="${s.id}">
+      ${jumps?`<path d="${jumps}" stroke="${s.colour}" stroke-dasharray="3 4" opacity=".5"/>`:""}
+      <path d="${line}" fill="none" stroke="${s.colour}" stroke-width="${single?2.8:2.2}" stroke-linejoin="round" stroke-linecap="round"/>
+      ${dots.join("")}${tag}</g>`;
+  }).join("");
+  host.innerHTML=`<div class="graphCaption"><strong>${title}</strong>${target==null?"":`<span>Target ${num(target)}${loss?"%":" g"}</span>`}</div>
+    <svg class="graphCanvas" viewBox="0 0 ${width} ${height}" role="img" tabindex="0" aria-label="${title} by ${xTitle}. Use the arrow keys to explore readings. Data in the table below.">
+      ${xGrid}${yGrid}
+      ${target==null?"":`<path class="graphGoal" d="M${left} ${y(target)}H${right}" stroke="#aa631b" stroke-width="1.6" stroke-dasharray="6 4"/>`}
+      ${curves}<circle id="graphMarker" r="8" fill="none" stroke-width="2" visibility="hidden"/>
+    </svg><small class="graphAxis">${xTitle}</small>
+    <div id="graphReadout" aria-live="polite"></div>`;
+  const svg=host.querySelector("svg"), marker=$("#graphMarker"), readout=$("#graphReadout");
+  let current=-1;
+  function inspect(index) {
+    if (current===index) return;
+    current=index;
+    const {s,p,cx,cy}=marks[index];
+    for (const g of svg.querySelectorAll(".graphCurve")) g.classList.toggle("dim",g.dataset.series!==s.id);
+    marker.setAttribute("visibility","visible");
+    marker.setAttribute("stroke",s.colour);
+    marker.setAttribute("cx",cx);
+    marker.setAttribute("cy",cy);
+    readout.innerHTML=`<strong>${graphDot(s)}</strong><span>${p===s.points[0]?"Start · ":p.final?"Removed · ":""}${stamp(p.time)}</span>
+      <span>${activeHours(p.ms)} ${timeName.toLowerCase()}</span><b>${grams(p.weight)}</b><span>${graphPct(p.loss)} lost</span>
+      ${p.gramsPerHour==null?"":`<span>${graphRate(p.gramsPerHour)}</span>`}`;
+  }
+  function reset() {
+    current=-1;
+    for (const g of svg.querySelectorAll(".dim")) g.classList.remove("dim");
+    marker.setAttribute("visibility","hidden");
+    readout.textContent="Hover, tap or use the arrow keys to inspect a reading.";
+  }
+  svg.onpointermove=svg.onpointerdown=e=>{
+    const {x:mx,y:my}=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    let nearest=Infinity, index=0;
+    marks.forEach(({cx,cy,from},i)=>{
+      const distance=Math.max(0,from-mx,mx-cx)**2+(my-cy)**2;
+      if (distance<nearest) {nearest=distance;index=i;}
+    });
+    inspect(index);
+  };
+  svg.onpointerleave=e=>{if (e.pointerType==="mouse" && document.activeElement!==svg) reset();};
+  svg.onblur=reset;
+  // Highlight one curve without changing the comparison, even where several
+  // readings land on the same pixel.
+  const root=$("#graphs");
+  root.onmouseover=root.onfocusin=e=>{
+    const el=e.target.closest("[data-curve],[data-detail]");
+    if (!el) return;
+    const i=marks.findLastIndex(m=>m.s.id===(el.dataset.curve||el.dataset.detail));
+    if (i>=0) inspect(i);
+  };
+  root.onmouseout=root.onfocusout=e=>{
+    if (e.target.closest("[data-curve],[data-detail]")) reset();
+  };
+  svg.onkeydown=e=>{
+    if (!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"].includes(e.key)) return;
+    e.preventDefault();
+    const step=["ArrowLeft","ArrowUp"].includes(e.key)?-1:1;
+    inspect(e.key==="Home"?0:e.key==="End"?marks.length-1:Math.max(0,Math.min(marks.length-1,current+step)));
+  };
+  reset();
+}
+
 /* Both exports describe the same snapshot. The hook weight in a reading is
    the tare actually applied when it was entered, independent of display mode. */
 function reportLoss(base,weight) {
@@ -2947,6 +3343,19 @@ window.addEventListener("beforeprint",()=>displayReport(snapshot(b)));
 
 // One flyout serves controls rendered at startup, the changing hook editor and dialogs.
 const hints = {
+  batchGraph:"Compare drying curves for all loaded hooks. Select hooks to see which pieces are drying fastest and slowest.",
+  hookGraph:"See meat weight, percentage lost and drying rate between weigh-ins for this hook.",
+  graphWeight:"Plot meat weight in grams. The dashed line shows the target when a single hook is visible.",
+  graphLoss:"Compare the percentage of each piece’s starting meat weight lost since hanging.",
+  graphRate:"Show grams lost per hour over each interval. A drop in the rate means drying slowed.",
+  graphActive:"Exclude pauses and time off the hook from the horizontal axis and drying rates.",
+  graphWall:"Include pauses and time off the hook in the time scale and rates.",
+  graphAll:"Show all pieces, including those already removed.",
+  graphHanging:"Show just the pieces still hanging in the dryer.",
+  graphExtremes:"Keep the fastest and slowest hooks in your selection, including any ties. Choose All to bring back the others.",
+  graphClear:"Hide all curves so you can pick the hooks to compare. Your records are unchanged.",
+  graphToggle:"Show or hide this hook and recalculate the comparison. A red clock marks a reading more than six hours behind the newest one.",
+  graphDetail:"Open this hook’s graph. Return to the batch graph to keep your filters.",
   dryer:"See where the strips are hanging, set a target and record weights.",
   recipe:"Scale the marinade to your raw beef, save recipes and set a fridge reminder.",
   guide:"Walk through a first batch, review the calculations and open the references.",
@@ -2997,7 +3406,8 @@ const hints = {
   basis:()=>`Displayed weights use ${basis()}. Switch between Meat only and With hook in the hook panel.`,
   empty:"An available position. Select it and save the starting weight after draining the strip.",
   drying:"This position has a starting weight. A new weigh-in tracks progress towards the target.",
-  reached:()=>b.reviewHours?"Green tick · Both the weight and time targets are met. This cannot confirm food safety.":"The weight target is met. No minimum drying time has been set.",
+  reached:()=>b.reviewHours?"Green tick · Weight reached and the time checkpoint has passed. An orange ! means under 72 active hours. Safety remains unverified.":"The weight target is met. No minimum drying time has been set.",
+  caution:"Orange ! · Weight reached and the time checkpoint has passed. This piece has under 72 active hours. The warning clears at 72 hours. Safety remains unverified.",
   removedLegend:"These pieces have a final reading. Select a blue marker for its removal time and history.",
   percent:()=>b.loss?"Enter the percentage you want to lose. At 60% loss, 200 g of meat finishes at 80 g.":
     "Enter the percentage you want to keep. At 60% remaining, 200 g of meat finishes at 120 g.",
@@ -3265,7 +3675,6 @@ window.addEventListener("blur",hideTip);
 
 // Recipe and drying records. None of these checks approves a batch for eating.
 const precise=n=>n.toLocaleString("en-AU",{maximumFractionDigits:4});
-const reviewLabel="Texture and time targets met - safety unverified";
 function cureFields(c) {
   return `<div class="cureFields">
     <label>Blend name<input id="blendName" maxlength="60" placeholder="Brand or product" value="${html(c?.name??"")}"></label>

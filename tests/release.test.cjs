@@ -16,7 +16,11 @@ test("the manifest covers both builds and the Windows release links and checksum
   assert.deepEqual(manifest,hashes.map(({name,hash})=>hash+"  "+name));
   const readme=read("README.md");
   const asset="Biltong-Timer.exe";
-  const link="https://github.com/SAR-2019/Biltong-Timer/releases/download/v1.10/"+asset;
+  const version="v1.11";
+  const link="https://github.com/SAR-2019/Biltong-Timer/releases/download/"+version+"/"+asset;
+  assert.ok(readme.includes("releases/tag/"+version+")"));
+  assert.ok(read("src/Desktop.cs").includes('AssemblyVersion("'+version.slice(1)+'.0.0")'));
+  assert.ok(read("dist/Biltong Timer.html").includes("Biltong Timer "+version.slice(1)+" · Licences"));
   for (const doc of [readme,read("docs/User-guide.md")])
     assert.ok(doc.includes("]("+link+")"),"Direct Windows download");
   const download=readme.split("## First batch")[0];

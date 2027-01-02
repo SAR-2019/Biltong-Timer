@@ -1,7 +1,10 @@
+function caution(p) {
+  return !!(p?.reached && !p.removedAt && p.timing && !p.timing.pending && p.timing.until72>0);
+}
 function hookStatus(p) {
   if (!p) return "Empty";
   if (p.removedAt) return p.timing?.pending?"Removed early":"Removed";
-  if (p.reached) return p.timing?.pending?"Time pending":p.timing?"Targets met":"Weight only";
+  if (p.reached) return p.timing?.pending?"Time pending":!p.timing?"Weight only":caution(p)?"Under 72 h":"72 h+";
   return b.end?"Recorded":"Drying";
 }
 function activeHours(ms) {
@@ -13,25 +16,31 @@ function timeText(p) {
   if (!t) return "No review checkpoint recorded";
   if (t.remaining==null) return "No loading time · Log a weight to start";
   const active=activeHours(t.dried)+" active";
-  if (!t.pending) return (p.reached?reviewLabel:"Time target met · "+active)+(t.changed?" · Review recipe changes":"");
+  if (!t.pending) {
+    const time=caution(p) && !b.end?activeHours(t.until72+59999)+" to 72 h":active;
+    return (p.reached?"Weight met · "+time+" · Safety unverified":"Time checkpoint reached · "+active)+
+      (t.changed?" · Review recipe changes":"");
+  }
   if (p.removedAt || b.end) return activeHours(t.remaining+59999)+" short of time target";
   const left=t.review||t.remaining, goal=t.review?"review":b.recipe.process?.hours>=48?"recipe minimum":"finish";
   return active+" · "+activeHours(left+59999)+" to "+goal+(b.pausedAt!=null?" · Paused":"");
 }
-let waitingHooks="";
+// Refresh on each piece's transition, even when another piece keeps the
+// batch in the same phase. Do not recreate a partially completed weigh-in.
+const clockKey=hold=>hold.waiting.join()+"|"+hold.cautions.join();
+let rackClock="";
 function updateBatchClock() {
   const clock=Model.dryingClock(b);
   if (clock && $("#activeTime")) $("#activeTime").textContent=activeHours(clock.dried)+" active · "+activeHours(clock.interrupted)+" interrupted";
 }
 function refreshDryingTime() {
   updateBatchClock();
-  const waiting=Model.dryingHold(b).waiting.join();
-  if (waiting!==waitingHooks) {
+  if (clockKey(Model.dryingHold(b))!==rackClock) {
     rack();
     const p=Model.piece(b,selected), badge=$("#editor .badge");
     if (badge) {
-      badge.className="badge "+colour(p);
-      badge.dataset.help=colour(p);
+      badge.className="badge "+badgeState(p);
+      badge.dataset.help=badgeState(p);
       badge.textContent=hookStatus(p);
     }
     const remove=$("#editor [data-do=finishHook]");
@@ -39,7 +48,7 @@ function refreshDryingTime() {
   }
   const p=Model.piece(b,selected), el=$("#pieceTime");
   if (el && p?.timing) {
-    el.classList.toggle("pending",p.timing.pending);
+    el.classList.toggle("pending",p.timing.pending || caution(p));
     el.textContent=timeText(p);
   }
   if (p && $("#shelfStatus")) $("#shelfStatus").textContent=Model.shelfCheck(b,p).label;
@@ -59,6 +68,8 @@ function meterField(values) {
   </label>`;
 }
 function colour(p) {return !p ? "empty" : p.removedAt ? "removed" : p.reached ? (p.timing?.pending?"waiting":"reached") : "drying";}
+const badgeState=p=>caution(p)?"caution":colour(p);
+const cautionMark=p=>caution(p)?'<span class="timeCaution" aria-hidden="true">!</span>':"";
 let round;
 function behindText(id) {
   const time=round.times[id];
@@ -93,7 +104,7 @@ function hookTip(el,box) {
         p.logs.length ? `<div>Latest · ${basis()} <b>${reading(p.last)}</b></div>` : "") :
     `<small>${b.end ? "No strip recorded" : "Select to add a strip"}</small>`);
   const climate=climateText((p?.logs.at(-1)??p)?.conditions);
-  if (p?.timing) box.insertAdjacentHTML("beforeend",`<small>Hung · ${stamp(Model.dryingStart(b,p))}${p.loadedAt==null?" (batch start)":""}</small><small class="timeNote ${p.timing.pending?"pending":""}">${timeText(p)}</small>`);
+  if (p?.timing) box.insertAdjacentHTML("beforeend",`<small>Hung · ${stamp(Model.dryingStart(b,p))}${p.loadedAt==null?" (batch start)":""}</small><small class="timeNote ${p.timing.pending || caution(p)?"pending":""}">${timeText(p)}</small>`);
   if (climate) box.insertAdjacentHTML("beforeend",`<small>Recorded · ${climate}</small>`);
   if (p && !p.removedAt && round.times[id]!=null)
     box.insertAdjacentHTML("beforeend",`<small>Last reading · ${stamp(round.times[id])}</small>`);
@@ -105,7 +116,7 @@ function hookButton(id) {
   const p = Model.piece(b,id);
   const skip = b.spaced && !Model.alternate(id) && !p;
   return `<button data-hook="${id}" class="hook ${colour(p)} ${skip?"skipped":""}" aria-pressed="${selected===id}" aria-label="${description(id,p)}">
-    <span class="disc">${p?.removedAt?icon("Archive",19):p ? (p.reached ? icon("Check",21) : icon("Beef",20)) : icon("Plus",18)}${clockBadge(id)}</span>
+    <span class="disc">${p?.removedAt?icon("Archive",19):p ? (p.reached ? icon("Check",21) : icon("Beef",20)) : icon("Plus",18)}${clockBadge(id)}${cautionMark(p)}</span>
     <span class="coord">${id}${p ? `<small>${reading(p.goal)}</small>` : ""}</span>
   </button>`;
 }
@@ -118,9 +129,11 @@ $("#loadedOnly").onchange = () => {
 };
 function rack() {
   hideTip();
-  waitingHooks=Model.dryingHold(b).waiting.join();
+  const hold=Model.dryingHold(b);
+  rackClock=clockKey(hold);
   $("#waitingLegend").hidden=!b.reviewHours;
-  $(".legend .reached").parentNode.lastChild.textContent=b.reviewHours?"Targets met":"Weight only";
+  $("#cautionLegend").hidden=!hold.cautions.length;
+  $(".legend .reached").parentNode.lastChild.textContent=b.reviewHours?"Weight met":"Weight only";
   round=Model.weighingStatus(b);
   weighReminder();
   const area = $("#rack");
@@ -164,7 +177,7 @@ function rack() {
     const row = (id,p) => `<button class="listrow ${colour(p)}" data-hook="${id}" aria-pressed="${selected===id}" aria-label="${description(id,p)}">
         <span class="listId"><b class="dot ${colour(p)}"></b>${id}${clockBadge(id)}</span>
         <span>${reading(p?.initial)}</span><span>${p?.logs.length?reading(p.last):"—"}</span>
-        <strong>${reading(p?.goal)}</strong><span>${hookStatus(p)}</span></button>`;
+        <strong>${reading(p?.goal)}</strong><span>${cautionMark(p)}${hookStatus(p)}</span></button>`;
     area.innerHTML = `<div class="list">
       <div class="listrow titles"><span>Hook</span><span>Start</span><span>Latest</span><span>Target</span><span>Status</span></div>
       ${ids.filter(id=>!filter.checked || hanging(id)).map(id=>row(id,Model.piece(b,id))).join("")}</div>`;
@@ -299,14 +312,14 @@ function editor() {
       </select></div>` : ""}
   </form>`;
   $("#editor").innerHTML = `<div class="row">
-    <h2>${icon("Hook",22)}Hook ${selected} <span data-help="${colour(p)}" class="badge ${colour(p)}">${hookStatus(p)}</span></h2>
+    <h2>${icon("Hook",22)}Hook ${selected} <span data-help="${badgeState(p)}" class="badge ${badgeState(p)}">${hookStatus(p)}</span></h2>
     <div class="arrows">${button("prev","ChevronLeft",p?"Previous loaded hook":"Previous hook")}${button("next","ChevronRight",p?"Next loaded hook":"Next hook")}</div>
     </div>
     <div class="row scaleMode"><span>On the scale</span><div class="seg" role="group" aria-label="On the scale">
       <button data-do="meat" aria-pressed="${!b.withHook}">Meat only</button>
       <button data-do="hook" aria-pressed="${b.withHook}">With ${grams(b.hookWeight)} hook</button>
     </div></div>${initial}
-    ${p?.timing?`<div class="timeNote ${p.timing.pending?"pending":""}" data-help="pieceTime" id="pieceTime">${timeText(p)}</div>`:""}
+    ${p?.timing?`<div class="timeNote ${p.timing.pending || caution(p)?"pending":""}" data-help="pieceTime" id="pieceTime">${timeText(p)}</div>`:""}
     ${p?`<button data-do="shelf" class="shelfLink"><span>Shelf stability</span><strong id="shelfStatus">${Model.shelfCheck(b,p,b.end??Date.now()).label}</strong>${icon("ChevronRight",14)}</button>`:""}
     ${p?.removedAt ? `${lossControls()}<div class="removalSummary" data-help="removed"><strong>${grams(p.last)} final meat</strong>
       <div id="finalChange" aria-live="polite"></div>
@@ -314,6 +327,7 @@ function editor() {
       ${b.end?"":`<button class="outline full" data-do="reopenHook">${icon("RotateCcw",16)}Reopen hook</button>`}` :
       b.end ? `<p>Batch ${b.stoppedEarly?"stopped early":"finished"}. Reopen it to edit hook weights.</p><button class="primary full" data-do="finish">Reopen batch</button>` : entry}
     ${p ? `<div class="hookActions"><button class="link" data-do="logs">${icon("History",16)}Weigh-ins (${p.logs.length})</button>
+    <button type="button" class="link" data-do="hookGraph" aria-haspopup="dialog" aria-label="Hook ${selected} graph">${icon("ChartLine",16)}Graph</button>
     ${!b.end?`<button class="link" data-do="editStart">${icon("Pencil",14)}Edit start</button>`:""}</div>`:""}`;
   const prior=p?.logs.at(-2)?.weight??p?.initial;
   if (p?.removedAt) {

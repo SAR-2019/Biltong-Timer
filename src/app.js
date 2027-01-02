@@ -158,6 +158,7 @@ function heading() {
       <div class="meta">
         <span data-help="batchDate">${icon("CalendarDays",16)} ${dateText(b.start ?? b.created)}</span>
         <span id="clock"></span>
+        <button type="button" class="link" data-do="batchGraph" aria-haspopup="dialog" ${t.count?"":"disabled"}>${icon("ChartLine",16)}Batch graph</button>
       </div>
     </div>
     <button data-do="report" class="outline exportBatch">${icon("FileDown",17)}Export batch</button>
@@ -310,7 +311,7 @@ function backups() {
       <button data-do="openFolder" class="link">${icon("FolderOpen",16)}Open data folder</button></div>`:""}
     <button class="primary full" data-do="export">${icon("Download")}Export all batches and recipes</button>
     <button class="outline full" data-do="import">${icon("Upload")}Restore from backup</button>
-    <button class="link full" data-do="licenses">Biltong Timer 1.10 · Licences</button>`);
+    <button class="link full" data-do="licenses">Biltong Timer 1.11 · Licences</button>`);
 }
 function exportData() {
   const json = JSON.stringify(state,null,2);

@@ -75,7 +75,7 @@ internal sealed class HookAlerts : IDisposable
             (due.Length==1 ? "" : " · "+String.Join(", ",group.Select(h=>h.hook))));
         string details=String.Join("\n",groups);
         if (details.Length>172) details=details.Substring(0,166).TrimEnd()+"…";
-        send(title,details+"\nWeight and time targets met. Safety unverified.");
+        send(title,details+"\nWeight reached. Check the 72-hour warning in the app. Safety unverified.");
     }
 
     public void Dispose() { timer.Dispose(); }

@@ -1,6 +1,6 @@
 # Biltong Timer user guide
 
-Download **[Biltong-Timer.exe](https://github.com/SAR-2019/Biltong-Timer/releases/download/v1.10/Biltong-Timer.exe)** and [verify the file in PowerShell](../README.md#verify-the-download-in-powershell). Double-click the EXE to run it offline on Windows 10 or 11 x64 with Microsoft Edge WebView2 Runtime.
+Download **[Biltong-Timer.exe](https://github.com/SAR-2019/Biltong-Timer/releases/download/v1.11/Biltong-Timer.exe)** and [verify the file in PowerShell](../README.md#verify-the-download-in-powershell). Double-click the EXE to run it offline on Windows 10 or 11 x64 with Microsoft Edge WebView2 Runtime.
 
 Hover over controls and readouts for quick help, or move through the controls using **Tab**. On a touchscreen, press and hold. Press **Escape** or tap elsewhere to dismiss help. Hover over a hook to see the starting and target weights with and without a hook.
 
@@ -22,7 +22,9 @@ Use **Pause / log** for current or past interruptions. Each hook counts from its
 
 If you entered weights after hanging the pieces, open the pencil beside the batch name. Set **Drying started** in local time, tick **Apply hang time to all loaded hooks** and save. This includes removed pieces and leaves the weigh-in history intact. For one piece, select its hook and use the pencil beside **Start**. A hang time cannot be in the future or after the first weigh-in.
 
-An orange tick marks texture reached with time pending. A green tick means texture and time targets met, with safety unverified. **Finish batch** is red and locked before 48 active hours, orange with a warning from 48 to under 72 hours, then green with normal confirmation. A longer review or recipe minimum keeps Finish locked. The shortest active time among pieces still hanging determines the colour. Once the dryer is empty, the last regular removal sets the colour. Time freezes at removal. **Remove early** records a withdrawn strip separately. If drying must stop early, record the batch as **Stopped early**. PDF and CSV exports show the time checks, interruptions and shelf evidence separately.
+An orange tick marks a piece that reached its weight target before the time checkpoint. The tick turns green when the checkpoint and any longer recipe minimum have passed. A small orange **!** on the green tick and an **Under 72 h** label show that the piece is still in the warning period. Select it to see the remaining active time. The warning clears automatically at 72 active hours. The red weigh-in clock is independent. None of these indicators verifies food safety.
+
+**Finish batch** is red and locked before 48 active hours, orange with a warning from 48 to under 72 hours, then green with normal confirmation. A longer review or recipe minimum keeps Finish locked. The shortest active time among pieces still hanging determines the colour. Once the dryer is empty, the last regular removal sets the colour. Time freezes at removal. **Remove early** records a withdrawn strip separately. If drying must stop early, record the batch as **Stopped early**. PDF and CSV exports show the time checks, interruptions and shelf evidence separately.
 
 **Shelf stability** on each hook uses the latest recorded water activity if available, with a strict threshold below 0.85. For a lab comparison, also record the same strip's raw, unhooked weight before marinating. Retain its identity and enter the weight and thickness under **Shelf stability**. Use the laboratory threshold for comparable slices and the exact process. Renew the evidence annually and for process changes. A missing measurement or correlation leaves this check unverified. Refrigeration and low water activity cannot establish pathogen reduction. [New Zealand MPI, Making biltong](https://www.mpi.govt.nz/dmsdocument/70155/direct#page=1)
 
@@ -52,7 +54,7 @@ Choose whether to apply a layout to this batch, new batches, or both. Other save
 4. **Choose the target.** In Dryer, the default is 60% of starting meat weight remaining. Choose Weight loss if you mean 60% lost. The percentage applies to all strips in the batch.
 5. **Choose the positions.** Select A1 and set Entry order to **3 per rail**. Enter the drained strip's exact scale reading, then press Enter or Save & next. The shortcut follows A1, A3, A5, B1, B3, B5, C1, C3 and C5. The front of the dryer is at the bottom. Click any position for a different layout. Only occupied hooks count.
 6. **Choose what is on the scale.** Use Meat only for a bare strip or if you zeroed the scale with the hook already on it. If the scale includes the hook, choose the button showing its weight. You can switch before any weigh-in. Batch totals always exclude hooks.
-7. **Check each piece.** Hover to see both targets or choose List → Loaded only. Select a piece, match the scale setting and log the reading. An orange tick means weight reached with time pending. A green tick indicates both targets are met. Safety remains unverified. Choose the pencil next to Start or Latest to correct that entry. Open Weigh-ins to edit an older measurement. Enter the scale reading and check whether it included a hook. The app keeps the measurement time and recalculates the results.
+7. **Check each piece.** Hover to see both targets or choose List → Loaded only. Select a piece, match the scale setting and log the reading. An orange tick means weight reached with time pending. An orange **!** on a green tick means under 72 active hours. Safety remains unverified. Choose the pencil next to Start or Latest to correct that entry. Open Weigh-ins to edit an older measurement. Enter the scale reading and check whether it included a hook. The app keeps the measurement time and recalculates the results.
 8. **Remove a piece.** Choose the hook and select **Finish hook**. Enter the final scale reading or select **Use latest weight**. Verify the hook weight and removal date and time, then confirm. The app keeps every weigh-in and the batch timer keeps running.
 9. **Finish or revisit.** Choose **Finish batch** beside the pencil, then confirm to stop the timer and lock the weights. The status changes from **Drying** to **Finished**. The time checks must be met even if weight targets have been reached. **Reopen batch** counts the period since finishing as an interruption. Open Batches to revisit a previous batch.
 
@@ -61,6 +63,18 @@ Choose whether to apply a layout to this batch, new batches, or both. Other save
 Open **Weigh-ins** to see the starting weight followed by the readings from oldest to newest. Select **Oldest first ↑** to reverse the order. The **Meat weight** arrow orders the measurements by weight after subtracting each hook. Sorting only affects the display. **Undo last weigh-in** always targets the last reading you saved.
 
 Use **Loss since** to compare each reading with the **Start** or **Previous weigh-in**. The app calculates grams and percentage from the selected reference weight. For example, a strip that went from 77 g to 48 g to 35 g has lost 42 g (54.5%) since loading and 13 g (27.1%) since the previous weigh-in. Previous always means the preceding measurement in time, even with the list reversed. Increases are labelled as gains. The live preview uses the same choice. Neither option changes the drying target.
+
+### Drying graphs
+
+Select a loaded or removed hook and choose **Graph** beside **Weigh-ins**. **Weight** plots the meat weight after subtracting the hook. **Loss %** uses the percentage lost since hanging. The dashed line marks your target. Hover, tap or use the arrow keys on the chart to read a measurement.
+
+Choose **Rate** to see the grams lost per hour in each interval. A step down means drying slowed. For example, losing 20 g in 10 hours followed by 10 g in 10 hours takes the rate from 2 g/h to 1 g/h. A negative rate indicates a gain. Intervals with no time between readings have no rate.
+
+Choose **Batch graph** beside the timer to compare pieces of different sizes. Hover over a hook label to highlight its curve or select it to hide or show that hook. **Clear** hides the lines so you can pick a few. **In dryer** excludes removed pieces. **Fastest + slowest** keeps the extremes of the current selection, including ties. **All** restores the whole batch. Choose a hook in the table for its individual graph and **Batch graph** to return to your selection.
+
+The ranking uses the percentage of starting meat weight lost per 24 hours from hanging to each hook’s last reading. For example, a piece down 15% in 12 hours averages 30% per 24 hours. This describes past readings. Drying can slow as the piece gets lighter. Hooks with only a starting weight or no time between readings stay unranked.
+
+**Active time** excludes logged pauses and time off the hook. **Elapsed** includes them. Changing the clock adjusts both the graph and rates. Older records without a hook loading time use the batch start. Graph controls leave your weights, targets and history unchanged.
 
 ### Which pieces still need weighing?
 

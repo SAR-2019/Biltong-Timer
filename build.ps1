@@ -1,22 +1,23 @@
-param([switch]$WebOnly)
+param([switch]$WebOnly,[switch]$Preview)
 $ErrorActionPreference = 'Stop'
 Push-Location $PSScriptRoot
 try {
-    New-Item -ItemType Directory -Force -Path build,dist | Out-Null
+    $output = if ($Preview) {"$PSScriptRoot\dist\preview"} else {"$PSScriptRoot\dist"}
+    New-Item -ItemType Directory -Force -Path build,$output | Out-Null
     function Read-SourceFile([string]$name) {
         [IO.File]::ReadAllText((Join-Path $PSScriptRoot "src\$name"))
     }
     $utf = [Text.UTF8Encoding]::new($false)
     $tag = Read-SourceFile 'mark.svg'
     $page = (Read-SourceFile 'index.html').Replace('@@LOGO@@',$tag).Replace('@@FAVICON@@',[Convert]::ToBase64String($utf.GetBytes($tag)))
-    $styles = @('style.css','pages.css','print.css') | ForEach-Object {Read-SourceFile $_}
+    $styles = @('style.css','pages.css','graphs.css','print.css') | ForEach-Object {Read-SourceFile $_}
     $page = $page.Replace('@@CSS@@', ($styles -join [Environment]::NewLine))
     $page = $page.Replace('@@ICONS@@',(Read-SourceFile 'icons.js')).Replace('@@MODEL@@',(Read-SourceFile 'model.js'))
-    $code = @('app.js','layout.js','dryer.js','report.js','help.js','checks.js','recipe.js') | ForEach-Object {Read-SourceFile $_}
+    $code = @('app.js','layout.js','dryer.js','graphs.js','report.js','help.js','checks.js','recipe.js') | ForEach-Object {Read-SourceFile $_}
     $page = $page.Replace('@@APP@@',($code -join [Environment]::NewLine))
     $licence = [Net.WebUtility]::HtmlEncode((Read-SourceFile 'Lucide-LICENSE.txt'))
     $browser = $page.Replace('@@BRIDGE@@','').Replace('@@LICENSES@@',$licence)
-    [IO.File]::WriteAllText("$PSScriptRoot\dist\Biltong Timer.html",$browser,$utf)
+    [IO.File]::WriteAllText("$output\Biltong Timer.html",$browser,$utf)
     if ($WebOnly) {return}
 
     $package = "$PSScriptRoot\build\webview2.zip"
@@ -44,12 +45,12 @@ try {
         '/resource:build\desktop.html,app.html','src\Desktop.cs','src\WindowPlacement.cs','src\HookAlerts.cs')
     & "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" @arguments
     if ($LASTEXITCODE -ne 0) {throw 'Desktop build failed'}
-    $dest = "$PSScriptRoot\dist\Biltong Timer.exe"
+    $dest = "$output\Biltong Timer.exe"
     if ((Get-Process -Name 'Biltong Timer' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $dest })) {
-        $dest = "$PSScriptRoot\dist\Biltong Timer 1.10.exe"
+        $dest = "$output\Biltong Timer 1.11.exe"
     }
     Copy-Item -LiteralPath "$PSScriptRoot\build\Biltong Timer.exe" -Destination $dest -Force
-    Get-ChildItem -LiteralPath dist | Select-Object Name,Length
+    Get-ChildItem -LiteralPath $output | Select-Object Name,Length
 } finally {
     Pop-Location
 }
